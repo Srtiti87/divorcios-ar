@@ -1,5 +1,7 @@
 ---
-const WA_BASE = "https://wa.me/541159360995";
+import TrackingHead from '../../components/TrackingHead.astro';
+import { PRECIOS } from '../../data/precios';
+const WA_BASE = "https://wa.me/5491159360995";
 const WA_GENERAL = `${WA_BASE}?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20consultar%20sobre%20el%20divorcio%20express%20en%20mi%20caso.%20%C2%BFPueden%20ayudarme%3F`;
 const WA_PRECIO = `${WA_BASE}?text=Hola%2C%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20express%20en%20mi%20caso%20particular.%20Somos%20dos%20y%20estamos%20de%20acuerdo.`;
 const WA_URGENTE = `${WA_BASE}?text=Hola%2C%20necesito%20iniciar%20mi%20divorcio%20lo%20antes%20posible.%20%C2%BFPueden%20atenderme%20hoy%3F`;
@@ -9,41 +11,19 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
 <!doctype html>
 <html lang="es-AR">
 <head>
-  <!-- Google Tag Manager -->
-  <script is:inline>
-    function loadGTM() {
-      if (window.gtmLoaded) return;
-      window.gtmLoaded = true;
-      window.dataLayer = window.dataLayer || [];
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-KPJP7PBP');
-      window.gtag = function(){ window.dataLayer.push(arguments); };
-      window.gtag('js', new Date());
-      window.gtag('config', 'AW-17919248557');
-    }
-    ['scroll', 'touchstart', 'click', 'mousemove'].forEach(event => {
-      window.addEventListener(event, loadGTM, { once: true, passive: true });
-    });
-    setTimeout(loadGTM, 3000);
-  </script>
-  <!-- End Google Tag Manager -->
-
   <meta charset="UTF-8" />
   <link rel="preload" as="image" href="/landing/hero-divorcio.webp" fetchpriority="high" imagesizes="100vw">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#16253a" />
 
-  <title>Divorcio Express y Mutuo Acuerdo CABA 2026 — Honorarios desde $99.000/mes | Abogados AyG</title>
-  <meta name="description" content="¿Cuánto cuestan los honorarios de un divorcio express o mutuo acuerdo en CABA? Desde $99.000/mes en cuotas sin interés. Abogados matriculados CPACF. Precio fijo por escrito. Primera consulta GRATUITA." />
+  <title>Divorcio Express y Mutuo Acuerdo CABA 2026 — Honorarios desde $125.000/mes | Abogados AyG</title>
+  <meta name="description" content="¿Cuánto cuestan los honorarios de un divorcio express o mutuo acuerdo en CABA? Desde $125.000/mes en cuotas sin interés o $949.000 de contado. Abogados matriculados CPACF. Primera consulta GRATUITA." />
   <link rel="canonical" href="https://www.divorcios.ar/landing/divorcios" />
   <meta name="robots" content="index, follow" />
 
   <!-- OG -->
-  <meta property="og:title" content="Divorcio Express y Mutuo Acuerdo CABA 2026 | Honorarios desde $99.000/mes" />
-  <meta property="og:description" content="Honorarios de divorcio express y mutuo acuerdo en CABA desde $99.000/mes. Precio fijo por escrito, sin sorpresas. Abogados matriculados CPACF. Primera consulta gratuita." />
+  <meta property="og:title" content="Divorcio Express y Mutuo Acuerdo CABA 2026 | Honorarios desde $125.000/mes" />
+  <meta property="og:description" content="Honorarios de divorcio express y mutuo acuerdo en CABA desde $125.000/mes. Precio fijo por escrito, sin sorpresas. Abogados matriculados CPACF. Primera consulta gratuita." />
   <meta property="og:type" content="website" />
 
   <!-- Fonts -->
@@ -66,8 +46,10 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
       "@type": "OfferCatalog",
       "name": "Servicios de Divorcio",
       "itemListElement": [
-        { "@type": "Offer", "name": "Divorcio Express por Mutuo Acuerdo", "description": "Desde $99.000/mes en cuotas sin interés" },
-        { "@type": "Offer", "name": "Divorcio Unilateral", "description": "Desde $135.000/mes en cuotas sin interés" }
+        { "@type": "Offer", "name": "Divorcio Express por Mutuo Acuerdo — Contado", "price": "949000", "priceCurrency": "ARS", "description": "Pago en efectivo o un pago: $949.000 (antes $1.500.000)" },
+        { "@type": "Offer", "name": "Divorcio Express por Mutuo Acuerdo — 12 Cuotas", "price": "125000", "priceCurrency": "ARS", "description": "12 cuotas sin interés con tarjeta de $125.000/mes. Total: $1.500.000" },
+        { "@type": "Offer", "name": "Divorcio Unilateral — Contado", "price": "1249000", "priceCurrency": "ARS", "description": "Pago en efectivo o un pago: $1.249.000 (antes $1.780.000)" },
+        { "@type": "Offer", "name": "Divorcio Unilateral — 12 Cuotas", "price": "149900", "priceCurrency": "ARS", "description": "12 cuotas sin interés con tarjeta de $149.900/mes. Total: $1.788.000" }
       ]
     }
   }
@@ -396,9 +378,21 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
 
   /* ===== TIPOS CARDS ===== */
   .tipos-grid {
-    display: grid; grid-template-columns: 1fr 1.06fr 1fr;
-    gap: 1.25rem; align-items: stretch;
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem; align-items: stretch;
+    max-width: 880px; margin: 0 auto;
   }
+  .card-toggle-bar{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.3rem;background:rgba(15,30,48,0.9);border:1px solid var(--gold-border);border-radius:8px;margin-bottom:1rem}
+  .card-tab{padding:.55rem .45rem;border:none;border-radius:6px;background:transparent;color:rgba(240,244,248,0.85);font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:all .22s ease;text-align:center}
+  .card-tab.is-active{background:linear-gradient(135deg,#d4af37,#f0e68c,#d4af37);color:#0f1e30;box-shadow:0 3px 14px rgba(212,175,55,0.32)}
+  .card-tab:not(.is-active).card-tab-hint{border:1px solid rgba(212,175,55,0.45);animation:hintPulse 2.8s ease-in-out infinite}
+  .card-tab:not(.is-active):hover{color:#f0f4f8;background:rgba(212,175,55,0.12)}
+  @keyframes hintPulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0.3)}50%{box-shadow:0 0 0 5px rgba(212,175,55,0.08)}}
+  .tp-tachado-row{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-bottom:.35rem;flex-wrap:wrap}
+  .tp-tachado{font-size:.95rem;color:rgba(240,244,248,0.45);text-decoration:line-through;font-weight:500}
+  .tp-ahorro-badge{background:rgba(61,186,111,0.15);border:1px solid rgba(61,186,111,0.35);color:#6ee7b7;font-size:.62rem;font-weight:700;padding:.2rem .5rem;border-radius:4px;letter-spacing:.08em;text-transform:uppercase}
+  .tp-best-note{font-size:.74rem;color:var(--gold);font-weight:600;margin-top:.35rem}
+  .is-hidden{display:none !important}
   .tipo-card {
     border-radius: 20px; position: relative; overflow: hidden;
     background: linear-gradient(160deg, rgba(37,63,95,0.95), rgba(26,45,69,0.98));
@@ -643,6 +637,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
     .hero-disclaimer { font-size: 0.62rem; }
   }
   </style>
+<TrackingHead />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -660,14 +655,14 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
           11 5936-0995
         </div>
         <div class="topbar-social">
-          <a href="https://www.instagram.com/abogados_ayg" target="_blank" rel="noopener" aria-label="Instagram">
+          <a href="https://www.instagram.com/abogados_ayg" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
-          <a href="https://ar.linkedin.com/company/estudio-juridico-a-g" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <a href="https://ar.linkedin.com/company/estudio-juridico-a-g" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           </a>
         </div>
-        <a href={WA_URGENTE} target="_blank" rel="noopener" class="btn-wa-top">
+        <a href={WA_URGENTE} target="_blank" rel="noopener noreferrer" class="btn-wa-top">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Consultar ahora
         </a>
@@ -703,7 +698,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
         </h1>
 
         <p class="hero-sub">
-          Honorarios desde <strong>$99.000/mes en cuotas sin interés</strong>.
+          Honorarios desde <strong>{PRECIOS.mutuoCuotas.conPeriodo} en cuotas sin interés</strong>.
           Precio fijo por escrito antes de empezar — sin sorpresas ni costos ocultos.
           Abogados matriculados CPACF especializados en divorcio express y mutuo acuerdo.
         </p>
@@ -724,11 +719,11 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
         </div>
 
         <div class="hero-ctas">
-          <a href={WA_PRECIO} target="_blank" rel="noopener" class="btn-primary">
+          <a href={WA_PRECIO} target="_blank" rel="noopener noreferrer" class="btn-primary">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Consultar precio ahora
           </a>
-          <a href={WA_URGENTE} target="_blank" rel="noopener" class="btn-urgente">⚡ Iniciar mi divorcio hoy</a>
+          <a href={WA_URGENTE} target="_blank" rel="noopener noreferrer" class="btn-urgente">⚡ Iniciar mi divorcio hoy</a>
         </div>
 
         <p class="hero-disclaimer">
@@ -796,7 +791,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
           <div class="success-icon">✓</div>
           <h4>¡Abriendo WhatsApp!</h4>
           <p>Si no se abrió automáticamente, toque el botón:</p>
-          <a href={WA_GENERAL} target="_blank" rel="noopener" class="btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem">
+          <a href={WA_GENERAL} target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem">
             Ir a WhatsApp →
           </a>
         </div>
@@ -844,73 +839,91 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
     </div>
 
     <div class="tipos-grid">
-      <!-- Mutuo acuerdo -->
-      <div class="tipo-card">
-        <div class="tipo-glow"></div>
+      <!-- Bilateral / Mutuo acuerdo (RECOMENDADO) -->
+      <div class="tipo-card tipo-featured" data-card-pricing>
+        <div class="tf-glow"></div>
+        <div class="tf-shine"></div>
         <div class="tipo-inner">
-          <div class="tipo-eyebrow">Ambos de acuerdo</div>
-          <h3 class="tipo-title">Divorcio<br/>Mutuo Acuerdo</h3>
+          <div class="tipo-badge">★ Opción recomendada</div>
+          <div class="tipo-eyebrow tipo-eyebrow-gold">Ambos de acuerdo</div>
+          <h3 class="tipo-title tipo-title-gold">Divorcio Bilateral<br/>Mutuo Acuerdo</h3>
           <p class="tipo-sub">La opción más rápida, económica y sin conflictos.</p>
-          <div class="tipo-price">
-            <span class="tp-desde">honorarios desde</span>
-            <div class="tp-row"><span class="tp-cur">$</span><span class="tp-amt">99.000</span></div>
-            <span class="tp-period">/ mes · cuotas sin interés</span>
+          <div class="card-toggle-bar" role="tablist" aria-label="Forma de pago Bilateral">
+            <button type="button" role="tab" aria-selected="true" data-plan-btn="contado" class="card-tab is-active">★ Efectivo / 1 pago</button>
+            <button type="button" role="tab" aria-selected="false" data-plan-btn="cuotas" class="card-tab card-tab-hint">💳 12 Cuotas s/int →</button>
           </div>
-          <ul class="tipo-list">
+          <div class="tipo-price tipo-price-featured" data-view="contado">
+            <div class="tp-tachado-row">
+              <span class="tp-tachado">{PRECIOS.mutuoContado.tachado}</span>
+              <span class="tp-ahorro-badge">Ahorrás {PRECIOS.mutuoContado.ahorro}</span>
+            </div>
+            <div class="tp-row"><span class="tp-cur">$</span><span class="tp-amt">949.000</span></div>
+            <span class="tp-period">efectivo / 1 pago</span>
+            <p class="tp-best-note">★ Mejor precio garantizado</p>
+          </div>
+          <div class="tipo-price tipo-price-featured is-hidden" data-view="cuotas">
+            <span class="tp-desde-gold">12 cuotas s/interés c/tarjeta</span>
+            <div class="tp-row"><span class="tp-cur">$</span><span class="tp-amt">125.000</span></div>
+            <span class="tp-period">/ mes · Final {PRECIOS.mutuoCuotas.total12Cuotas}</span>
+          </div>
+          <ul class="tipo-list tipo-list-feat">
+            <li class="tipo-hi">Un estudio para ambos cónyuges</li>
             <li>Convenio regulador incluido</li>
             <li>Sin audiencias en el juzgado</li>
             <li>Proceso: 15 días a 6 meses</li>
           </ul>
-          <a href={WA_PRECIO} target="_blank" rel="noopener" class="tipo-cta tipo-cta-outline">
-            Consultar precio →
-          </a>
-        </div>
-      </div>
-
-      <!-- Pago contado DESTACADO -->
-      <div class="tipo-card tipo-featured">
-        <div class="tf-glow"></div>
-        <div class="tf-shine"></div>
-        <div class="tipo-inner">
-          <div class="tipo-badge">★ Mejor precio</div>
-          <div class="tipo-eyebrow tipo-eyebrow-gold">Máximo ahorro</div>
-          <h3 class="tipo-title tipo-title-gold">Divorcio<br/>Pago Contado</h3>
-          <p class="tipo-sub">Cualquier modalidad abonando en efectivo o hasta 2 cuotas.</p>
-          <a href={WA_PRECIO} target="_blank" rel="noopener" class="tipo-price tipo-price-featured" style="text-decoration:none;cursor:pointer;transition:all 0.2s ease;" onmouseover="this.style.background='rgba(212,175,55,0.15)'" onmouseout="this.style.background='rgba(212,175,55,0.08)'">
-            <span class="tp-desde-gold">Bonificación especial</span>
-            <div class="tp-consult">Consultar<br/>precio →</div>
-            <span class="tp-consult-sub">Máximo descuento disponible</span>
-          </a>
-          <ul class="tipo-list tipo-list-feat">
-            <li class="tipo-hi">Bonificación sobre precio base</li>
-            <li>Inicio inmediato del trámite</li>
-            <li>Prioridad de gestión</li>
-          </ul>
-          <a href={WA_PRECIO} target="_blank" rel="noopener" class="tipo-cta tipo-cta-primary">
-            Consultar descuento →
+          <a
+            href="https://wa.me/5491159360995?text=Hola%2C%20somos%20dos%20y%20estamos%20de%20acuerdo.%20Quiero%20consultar%20el%20plan%20Bilateral%20en%20efectivo%20%2F%20un%20pago%20(%24949.000)."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-contado="https://wa.me/5491159360995?text=Hola%2C%20somos%20dos%20y%20estamos%20de%20acuerdo.%20Quiero%20consultar%20el%20plan%20Bilateral%20en%20efectivo%20%2F%20un%20pago%20(%24949.000)."
+            data-wa-cuotas="https://wa.me/5491159360995?text=Hola%2C%20somos%20dos%20y%20estamos%20de%20acuerdo.%20Quiero%20consultar%20el%20plan%20Bilateral%20en%2012%20cuotas%20sin%20inter%C3%A9s%20de%20%24125.000%2Fmes."
+            class="tipo-cta tipo-cta-primary"
+          >
+            Consultar Bilateral →
           </a>
         </div>
       </div>
 
       <!-- Unilateral -->
-      <div class="tipo-card">
+      <div class="tipo-card" data-card-pricing>
         <div class="tipo-glow"></div>
         <div class="tipo-inner">
           <div class="tipo-eyebrow">Sin acuerdo del otro</div>
           <h3 class="tipo-title">Divorcio<br/>Unilateral</h3>
           <p class="tipo-sub">Inicie el divorcio aunque su cónyuge no quiera o no lo encuentre.</p>
-          <div class="tipo-price">
-            <span class="tp-desde">honorarios desde</span>
-            <div class="tp-row"><span class="tp-cur">$</span><span class="tp-amt">135.000</span></div>
-            <span class="tp-period">/ mes · cuotas sin interés</span>
+          <div class="card-toggle-bar" role="tablist" aria-label="Forma de pago Unilateral">
+            <button type="button" role="tab" aria-selected="true" data-plan-btn="contado" class="card-tab is-active">★ Efectivo / 1 pago</button>
+            <button type="button" role="tab" aria-selected="false" data-plan-btn="cuotas" class="card-tab card-tab-hint">💳 12 Cuotas s/int →</button>
+          </div>
+          <div class="tipo-price" data-view="contado">
+            <div class="tp-tachado-row">
+              <span class="tp-tachado">{PRECIOS.unilateralContado.tachado}</span>
+              <span class="tp-ahorro-badge">Ahorrás {PRECIOS.unilateralContado.ahorro}</span>
+            </div>
+            <div class="tp-row"><span class="tp-cur">$</span><span class="tp-amt">1.249.000</span></div>
+            <span class="tp-period">efectivo / 1 pago</span>
+            <p class="tp-best-note">★ Mejor precio garantizado</p>
+          </div>
+          <div class="tipo-price is-hidden" data-view="cuotas">
+            <span class="tp-desde">12 cuotas s/interés c/tarjeta</span>
+            <div class="tp-row"><span class="tp-cur">$</span><span class="tp-amt">149.900</span></div>
+            <span class="tp-period">/ mes · Final {PRECIOS.unilateralCuotas.total12Cuotas}</span>
           </div>
           <ul class="tipo-list">
             <li>Sin necesitar conformidad del otro</li>
             <li>Proceso: 6 a 12 meses</li>
             <li>Notificación al cónyuge incluida</li>
           </ul>
-          <a href={WA_URGENTE} target="_blank" rel="noopener" class="tipo-cta tipo-cta-outline">
-            Consultar precio →
+          <a
+            href="https://wa.me/5491159360995?text=Hola%2C%20quiero%20consultar%20el%20Divorcio%20Unilateral%20en%20efectivo%20%2F%20un%20pago%20(%241.249.000)."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-contado="https://wa.me/5491159360995?text=Hola%2C%20quiero%20consultar%20el%20Divorcio%20Unilateral%20en%20efectivo%20%2F%20un%20pago%20(%241.249.000)."
+            data-wa-cuotas="https://wa.me/5491159360995?text=Hola%2C%20quiero%20consultar%20el%20Divorcio%20Unilateral%20en%2012%20cuotas%20sin%20inter%C3%A9s%20de%20%24149.900%2Fmes."
+            class="tipo-cta tipo-cta-outline"
+          >
+            Consultar Unilateral →
           </a>
         </div>
       </div>
@@ -925,7 +938,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
           <p>El presupuesto varía según el patrimonio y la complejidad. Consúltenos sin cargo para obtener un precio exacto.</p>
         </div>
       </div>
-      <a href={WA_BIENES} target="_blank" rel="noopener" class="btn-ghost">Consultar mi caso →</a>
+      <a href={WA_BIENES} target="_blank" rel="noopener noreferrer" class="btn-ghost">Consultar mi caso →</a>
     </div>
   </div>
 </section>
@@ -1084,7 +1097,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
     <div class="faq-list">
       <details class="faq-item">
         <summary>¿Cuánto cuesta un divorcio express en Buenos Aires en 2026? <span class="faq-chevron">+</span></summary>
-        <div class="faq-body">Un divorcio express por mutuo acuerdo en CABA parte desde <strong>$99.000 por mes</strong> en cuotas sin interés. El costo final depende de si hay hijos menores, bienes o deudas en común. En la primera consulta gratuita le damos el presupuesto exacto. Los honorarios siempre quedan fijados por escrito antes de iniciar el trámite.</div>
+        <div class="faq-body">Un divorcio express por mutuo acuerdo en CABA parte desde <strong>{PRECIOS.mutuoCuotas.formateado} por mes</strong> en cuotas sin interés o <strong>{PRECIOS.mutuoContado.formateado}</strong> en efectivo / un pago. El unilateral parte desde <strong>{PRECIOS.unilateralCuotas.conPeriodo}</strong> o <strong>{PRECIOS.unilateralContado.formateado}</strong> en un pago. Los honorarios siempre quedan fijados por escrito antes de iniciar el trámite.</div>
       </details>
       <details class="faq-item">
         <summary>¿Cuánto tarda un divorcio express? <span class="faq-chevron">+</span></summary>
@@ -1092,7 +1105,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
       </details>
       <details class="faq-item">
         <summary>¿Cuánto cuestan los honorarios del divorcio de mutuo acuerdo? <span class="faq-chevron">+</span></summary>
-        <div class="faq-body">Los honorarios de un <strong>divorcio de mutuo acuerdo</strong> en CABA parten desde <strong>$99.000 por mes</strong> en cuotas sin interés. Es la modalidad más económica porque permite que un mismo estudio represente a ambos cónyuges, reduciendo significativamente el costo total. El precio exacto se define en la primera consulta gratuita y queda fijado por escrito.</div>
+        <div class="faq-body">Los honorarios de un <strong>divorcio de mutuo acuerdo</strong> en CABA parten desde <strong>{PRECIOS.mutuoCuotas.formateado} por mes</strong> en cuotas sin interés o <strong>{PRECIOS.mutuoContado.formateado}</strong> en un pago. Es la modalidad más económica porque permite que un mismo estudio represente a ambos cónyuges, reduciendo significativamente el costo total. El precio exacto se define en la primera consulta gratuita y queda fijado por escrito.</div>
       </details>
       <details class="faq-item">
         <summary>¿Puedo divorciarme si mi cónyuge no quiere o no lo encuentro? <span class="faq-chevron">+</span></summary>
@@ -1125,11 +1138,11 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
     <h2>Conozca el costo exacto de <em class="gold">su divorcio hoy</em></h2>
     <p>Primera consulta gratuita. Presupuesto claro, por escrito y sin compromiso. Respondemos en menos de 2 horas hábiles.</p>
     <div class="cta-buttons">
-      <a href={WA_PRECIO} target="_blank" rel="noopener" class="btn-primary" style="font-size:0.95rem;padding:1.1rem 2rem">
+      <a href={WA_PRECIO} target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:0.95rem;padding:1.1rem 2rem">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Consultar precio por WhatsApp
       </a>
-      <a href="tel:+541159360995" class="btn-secondary">
+      <a href="tel:+5491159360995" class="btn-secondary">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
         Llamar ahora
       </a>
@@ -1159,10 +1172,10 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
 <footer class="footer-mini">
   <div class="container">
     <div class="footer-social">
-      <a href="https://www.instagram.com/abogados_ayg" target="_blank" rel="noopener" aria-label="Instagram">
+      <a href="https://www.instagram.com/abogados_ayg" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
       </a>
-      <a href="https://ar.linkedin.com/company/estudio-juridico-a-g" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <a href="https://ar.linkedin.com/company/estudio-juridico-a-g" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
       </a>
     </div>
@@ -1171,7 +1184,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
 </footer>
 
 <!-- WhatsApp flotante -->
-<a href={WA_GENERAL} target="_blank" rel="noopener" class="wa-float" aria-label="Consultar por WhatsApp">
+<a href={WA_GENERAL} target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Consultar por WhatsApp">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   <span>Consulta gratis</span>
 </a>
@@ -1205,9 +1218,31 @@ document.getElementById('heroForm')?.addEventListener('submit', (e) => {
 
 Quisiera conocer el costo y proceso para mi caso.`;
 
-  window.open(`https://wa.me/541159360995?text=${encodeURIComponent(msg)}`, '_blank');
+  window.open(`https://wa.me/5491159360995?text=${encodeURIComponent(msg)}`, '_blank');
   document.getElementById('heroForm').style.display = 'none';
   document.getElementById('heroSuccess').classList.add('show');
+});
+document.querySelectorAll('[data-card-pricing]').forEach(function(card) {
+  var btns = card.querySelectorAll('[data-plan-btn]');
+  var views = card.querySelectorAll('[data-view]');
+  var links = card.querySelectorAll('a[data-wa-contado]');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var plan = btn.getAttribute('data-plan-btn');
+      btns.forEach(function(b) {
+        var active = b.getAttribute('data-plan-btn') === plan;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      views.forEach(function(v) {
+        v.classList.toggle('is-hidden', v.getAttribute('data-view') !== plan);
+      });
+      links.forEach(function(a) {
+        var url = a.getAttribute(plan === 'cuotas' ? 'data-wa-cuotas' : 'data-wa-contado');
+        if (url) a.setAttribute('href', url);
+      });
+    });
+  });
 });
 </script>
 

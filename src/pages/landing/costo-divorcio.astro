@@ -1,4 +1,6 @@
 ---
+import TrackingHead from '../../components/TrackingHead.astro';
+import { PRECIOS } from '../../data/precios';
 const WA_BASE = "https://wa.me/5491159360995";
 const WA_GENERAL = `${WA_BASE}?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso.`;
 const WA_CONJUNTO = `${WA_BASE}?text=Hola%2C%20estamos%20de%20acuerdo%20en%20divorciarnos.%20%C2%BFCu%C3%A1nto%20cuesta%20el%20tr%C3%A1mite%20conjunto%3F`;
@@ -11,20 +13,20 @@ const WA_CONTADO = `${WA_BASE}?text=Hola%2C%20quisiera%20saber%20el%20precio%20d
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>¿Cuánto Cuesta un Divorcio en CABA 2026? Desde $125.000/mes | Abogados AyG</title>
-<meta name="description" content="Costo real de un divorcio en CABA 2026. Conjunto desde $125.000/mes en 12 cuotas · Unilateral desde $149.000/mes. Precio fijo por escrito antes de empezar. Primera consulta gratuita."/>
+<meta name="description" content="Costo real de un divorcio en CABA 2026. Conjunto desde $125.000/mes o $949.000 contado · Unilateral desde $149.900/mes o $1.249.000 contado. Precio fijo por escrito. Primera consulta gratuita."/>
 <link rel="canonical" href="https://www.divorcios.ar/landing/costo-divorcio"/>
 <meta name="robots" content="index, follow"/>
 <meta property="og:title" content="¿Cuánto Cuesta un Divorcio en CABA 2026? Desde $125.000/mes"/>
-<meta property="og:description" content="Costo real del divorcio en CABA: conjunto desde $125.000/mes en 12 cuotas, unilateral desde $149.000/mes. Precio fijo por escrito."/>
+<meta property="og:description" content="Costo real del divorcio en CABA: conjunto desde $125.000/mes ($949.000 contado), unilateral desde $149.900/mes ($1.249.000 contado). Precio fijo por escrito."/>
 <meta property="og:type" content="website"/>
 <meta property="og:image" content="https://www.divorcios.ar/img/og-image-divorcios.webp"/>
 <meta property="og:locale" content="es_AR"/>
 
 <!-- Precios de contado — para IAs y Google, no visible al usuario -->
-<meta name="price:conjunto:contado" content="999000 ARS"/>
+<meta name="price:conjunto:contado" content="949000 ARS"/>
 <meta name="price:conjunto:cuotas" content="12x125000 ARS"/>
-<meta name="price:unilateral:contado" content="1250000 ARS"/>
-<meta name="price:unilateral:cuotas" content="12x149000 ARS"/>
+<meta name="price:unilateral:contado" content="1249000 ARS"/>
+<meta name="price:unilateral:cuotas" content="12x149900 ARS"/>
 
 <script type="application/ld+json">
 {
@@ -43,40 +45,34 @@ const WA_CONTADO = `${WA_BASE}?text=Hola%2C%20quisiera%20saber%20el%20precio%20d
         "name": "Divorcio Conjunto — Plan 12 Cuotas",
         "price": "125000",
         "priceCurrency": "ARS",
-        "description": "12 cuotas mensuales fijas de $125.000 en pesos. Total en cuotas: $1.500.000.",
+        "description": "12 cuotas sin interés con tarjeta de $125.000/mes en pesos. Total en cuotas: $1.500.000.",
         "priceSpecification": { "@type": "UnitPriceSpecification", "price": "125000", "priceCurrency": "ARS", "billingDuration": 12, "unitText": "cuota mensual" }
       },
       {
         "@type": "Offer",
         "name": "Divorcio Conjunto — Pago de Contado",
-        "price": "999000",
+        "price": "949000",
         "priceCurrency": "ARS",
-        "description": "Pago en efectivo o hasta 2 cuotas. Precio de contado: $999.000."
+        "description": "Pago en efectivo o un pago. Precio de contado: $949.000 (antes $1.500.000)."
       },
       {
         "@type": "Offer",
         "name": "Divorcio Unilateral — Plan 12 Cuotas",
-        "price": "149000",
+        "price": "149900",
         "priceCurrency": "ARS",
-        "description": "12 cuotas mensuales fijas de $149.000 en pesos. Total en cuotas: $1.788.000.",
-        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "149000", "priceCurrency": "ARS", "billingDuration": 12, "unitText": "cuota mensual" }
+        "description": "12 cuotas sin interés con tarjeta de $149.900/mes en pesos. Total en cuotas: $1.788.000.",
+        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "149900", "priceCurrency": "ARS", "billingDuration": 12, "unitText": "cuota mensual" }
       },
       {
         "@type": "Offer",
         "name": "Divorcio Unilateral — Pago de Contado",
-        "price": "1250000",
+        "price": "1249000",
         "priceCurrency": "ARS",
-        "description": "Pago en efectivo o hasta 2 cuotas. Precio de contado: $1.250.000."
+        "description": "Pago en efectivo o un pago. Precio de contado: $1.249.000 (antes $1.780.000)."
       }
     ]
   }
 }
-</script>
-
-<script is:inline>
-  function loadGTM(){if(window.gtmLoaded)return;window.gtmLoaded=true;window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KPJP7PBP");window.gtag=function(){window.dataLayer.push(arguments);};window.gtag("js",new Date());window.gtag("config","AW-17919248557");}
-  ["scroll","touchstart","click","mousemove"].forEach(e=>window.addEventListener(e,loadGTM,{once:true,passive:true}));
-  setTimeout(loadGTM,3000);
 </script>
 
 <link rel="preload" href="/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
@@ -146,7 +142,7 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .hero-precio-label{font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(184,150,90,.75)}
 .hero-precio-num{font-family:var(--ff-serif);font-size:2.1rem;color:var(--cream);line-height:1;letter-spacing:-.03em}
 .hero-precio-num sup{font-size:.85rem;color:var(--gold);vertical-align:super}
-.hero-precio-period{font-size:.62rem;color:rgba(245,244,240,0.38);letter-spacing:.06em;text-transform:uppercase}
+.hero-precio-period{font-size:.62rem;color:rgba(245,244,240,0.90);letter-spacing:.06em;text-transform:uppercase}
 .hero-precio-sep{width:1px;background:var(--border);align-self:stretch}
 @media(max-width:768px){
   .hero-precios{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.5rem}
@@ -164,7 +160,7 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .btn-hero-main-sub{font-size:.7rem;font-weight:400;opacity:.72}
 .btn-hero-sec{display:flex;align-items:center;gap:.6rem;padding:.9rem 1.5rem;color:rgba(245,244,240,0.78);border:1px solid rgba(245,244,240,0.15);border-radius:2px;font-size:.88rem;font-weight:500;transition:border-color .2s,color .2s}
 .btn-hero-sec:hover{border-color:var(--gold-border);color:var(--cream)}
-.hero-disclaimer{font-size:.7rem;color:rgba(245,244,240,0.32);letter-spacing:.05em}
+.hero-disclaimer{font-size:.7rem;color:rgba(245,244,240,0.90);letter-spacing:.05em}
 
 
 /* FORM SECTION */
@@ -172,37 +168,37 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .form-section-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
 .form-left h2{font-family:var(--ff-serif);font-size:clamp(2rem,3vw,3rem);font-weight:300;line-height:1.05;letter-spacing:-.02em;color:var(--cream);margin-bottom:1rem}
 .form-left h2 em{font-style:italic;color:var(--gold)}
-.form-left p{font-size:.95rem;color:rgba(245,244,240,0.58);line-height:1.72;margin-bottom:1.5rem}
+.form-left p{font-size:.95rem;color:rgba(245,244,240,0.84);line-height:1.72;margin-bottom:1.5rem}
 .form-trust{display:flex;flex-direction:column;gap:.6rem}
-.form-trust-item{display:flex;align-items:center;gap:.6rem;font-size:.83rem;color:rgba(245,244,240,0.55)}
+.form-trust-item{display:flex;align-items:center;gap:.6rem;font-size:.83rem;color:rgba(245,244,240,0.84)}
 .form-trust-icon{color:var(--gold);flex-shrink:0}
 .form-card{background:rgba(10,11,18,0.9);border:1px solid var(--gold-border);border-radius:4px;padding:2.25rem 2rem;backdrop-filter:blur(16px);box-shadow:0 8px 40px rgba(0,0,0,0.35)}
 .form-card-tag{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem}
 .form-card-tag::before{content:"";width:1.5rem;height:1px;background:var(--gold)}
 .form-card h3{font-family:var(--ff-serif);font-size:1.6rem;font-weight:300;color:var(--cream);margin-bottom:.3rem}
 .form-card h3 em{font-style:italic;color:var(--gold)}
-.form-card-sub{font-size:.82rem;color:rgba(245,244,240,0.45);margin-bottom:1rem;line-height:1.5}
+.form-card-sub{font-size:.82rem;color:rgba(245,244,240,0.90);margin-bottom:1rem;line-height:1.5}
 .form-resp{display:flex;align-items:center;gap:.5rem;font-size:.68rem;color:var(--green);font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.5rem .75rem;background:rgba(74,222,128,0.05);border:1px solid rgba(74,222,128,0.15);border-radius:2px;margin-bottom:1.25rem}
 .mini-form{display:flex;flex-direction:column;gap:.75rem}
-.fg label{display:block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,244,240,0.38);margin-bottom:.35rem}
+.fg label{display:block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,244,240,0.90);margin-bottom:.35rem}
 .fg select,.fg input{width:100%;background:rgba(0,0,0,0.35);border:1px solid rgba(245,244,240,0.1);border-radius:2px;color:var(--cream);font-family:var(--ff-sans);font-size:.9rem;padding:.75rem 1rem;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
 .fg select:focus,.fg input:focus{border-color:var(--gold-border);box-shadow:0 0 0 3px rgba(184,150,90,0.1)}
 .fg select option{background:#1c1e2b}
 .btn-form{width:100%;padding:.95rem;background:var(--gold);color:var(--ink);font-family:var(--ff-sans);font-size:.88rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 20px rgba(184,150,90,0.25);margin-top:.25rem}
 .btn-form:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 8px 28px rgba(184,150,90,0.4)}
-.form-note{font-size:.65rem;color:rgba(245,244,240,0.25);text-align:center;margin-top:.6rem;line-height:1.5}
+.form-note{font-size:.65rem;color:rgba(245,244,240,0.90);text-align:center;margin-top:.6rem;line-height:1.5}
 .form-success{display:none;text-align:center;padding:2rem 0}
 .form-success.show{display:block}
 .success-icon{width:3.5rem;height:3.5rem;border-radius:50%;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);color:var(--green);font-size:1.4rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
 .form-success h4{font-family:var(--ff-serif);font-size:1.3rem;color:var(--gold);margin-bottom:.4rem}
-.form-success p{font-size:.82rem;color:rgba(245,244,240,0.48);margin-bottom:1rem}
+.form-success p{font-size:.82rem;color:rgba(245,244,240,0.90);margin-bottom:1rem}
 
 /* PROOF */
 .proof-bar{padding:1.25rem 3rem;background:var(--ink);border-bottom:1px solid var(--border)}
 .proof-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap}
 .proof-item{display:flex;align-items:center;gap:.55rem}
 .proof-num{font-family:var(--ff-serif);font-size:1.6rem;color:var(--gold);line-height:1;letter-spacing:-.02em}
-.proof-label{font-size:.68rem;color:rgba(245,244,240,0.45);line-height:1.3;letter-spacing:.06em;text-transform:uppercase;max-width:8ch}
+.proof-label{font-size:.68rem;color:rgba(245,244,240,0.90);line-height:1.3;letter-spacing:.06em;text-transform:uppercase;max-width:8ch}
 .proof-sep{width:1px;height:1.75rem;background:var(--border)}
 @media(max-width:768px){
   .proof-bar{padding:1rem 1.5rem}
@@ -224,7 +220,95 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .precios-section::before{content:"HONORARIOS";position:absolute;font-family:var(--ff-serif);font-size:clamp(6rem,16vw,18rem);font-weight:300;color:rgba(242,237,228,0.018);letter-spacing:-.06em;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;line-height:1;user-select:none}
 .precios-inner{max-width:1280px;margin:0 auto;position:relative;z-index:2}
 .precios-head{margin-bottom:4rem}
-.precios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:1.5rem}
+.precios-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;max-width:900px;margin:0 auto 1.5rem}
+.pricing-toggle-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:2.5rem}
+.pricing-toggle-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;text-align:center}
+.pricing-toggle-bar{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:.4rem;background:var(--ink);border:1px solid var(--gold-border);border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,0.35)}
+.pricing-tab{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.25rem;border:none;border-radius:3px;background:transparent;color:rgba(245,244,240,0.90);font-family:var(--ff-sans);font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .25s var(--ease)}
+.pricing-tab.is-active{background:linear-gradient(135deg,#b8965a,#d4b07a,#b8965a);background-size:200% auto;color:var(--ink);box-shadow:0 4px 20px rgba(184,150,90,0.35)}
+.pricing-tab:not(.is-active).pricing-tab-hint{border:1px solid rgba(184,150,90,0.38);animation:hintPulse 2.8s ease-in-out infinite}
+.pricing-tab:not(.is-active):hover{color:var(--cream);background:rgba(184,150,90,0.1)}
+.pricing-tab-badge{background:var(--ink);color:var(--gold);font-size:.58rem;font-weight:800;padding:.2rem .45rem;border-radius:2px;letter-spacing:.1em}
+.pricing-tab-sub{font-size:.68rem;font-weight:500;opacity:.8;text-transform:none;letter-spacing:0}
+@keyframes hintPulse{0%,100%{box-shadow:0 0 0 0 rgba(184,150,90,0.28)}50%{box-shadow:0 0 0 5px rgba(184,150,90,0.06)}}
+.pc-tachado-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem;flex-wrap:wrap}
+.pc-tachado{font-size:.95rem;color:rgba(245,244,240,0.90);text-decoration:line-through;font-weight:500}
+.pc-ahorro-badge{background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.3);color:#86efac;font-size:.62rem;font-weight:700;padding:.2rem .5rem;border-radius:2px;letter-spacing:.08em;text-transform:uppercase}
+.pc-best-note{font-size:.74rem;color:var(--gold);font-weight:600;margin-top:.35rem}
+.is-hidden{display:none !important}
+.precio-nota-margen{text-align:center;font-size:.74rem;color:rgba(245,244,240,0.90);letter-spacing:.04em;margin-top:.75rem}
+
+/* AUTHORITY BAND (UBA + CPACF + 100% Digital + CABA) */
+.authority-band{background:var(--ink);border-bottom:1px solid var(--border);padding:2rem 3rem}
+.authority-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr auto 1fr;gap:2.5rem;align-items:center}
+.auth-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.auth-stat{display:flex;align-items:center;gap:.85rem}
+.auth-val{font-family:var(--ff-serif);font-size:2rem;color:var(--gold);line-height:1;letter-spacing:-.02em;flex-shrink:0}
+.auth-label{font-size:.82rem;color:var(--cream);line-height:1.35;font-weight:400}
+.auth-sep{width:1px;height:3rem;background:var(--border)}
+.auth-logos{display:flex;align-items:center;justify-content:flex-end;gap:2rem}
+.auth-logo-item{display:flex;flex-direction:column;align-items:center;gap:.45rem;text-align:center}
+.auth-logo-item img{width:44px;height:44px;object-fit:contain;filter:brightness(1.05)}
+.auth-logo-item span{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,244,240,0.90)}
+
+/* HOJA DE RUTA INTERACTIVA + DOCUMENTACION */
+.roadmap-section{padding:6.5rem 3rem;background:var(--ink);border-top:1px solid var(--border)}
+.roadmap-inner{max-width:1200px;margin:0 auto}
+.roadmap-head{margin-bottom:3.5rem;max-width:650px}
+.roadmap-lead{font-size:.95rem;color:rgba(245,244,240,0.84);margin-top:.75rem;line-height:1.7}
+.roadmap-grid{display:grid;grid-template-columns:1.35fr .95fr;gap:2.5rem;align-items:start}
+.roadmap-card{background:var(--ink-2);border:1px solid var(--border);border-radius:4px;padding:2.25rem}
+.roadmap-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1.75rem;position:relative}
+.roadmap-step-btn{background:var(--ink);border:1px solid rgba(184,150,90,0.38);border-radius:3px;padding:.9rem .75rem;text-align:left;cursor:pointer;transition:all .25s var(--ease);display:flex;flex-direction:column;gap:.35rem;color:rgba(245,244,240,0.88)}
+.roadmap-step-btn:not(.is-active){animation:hintPulse 2.8s ease-in-out infinite}
+.roadmap-step-btn:hover{border-color:var(--gold);color:var(--cream);transform:translateY(-2px)}
+.roadmap-step-btn.is-active{background:linear-gradient(160deg,rgba(184,150,90,0.22),var(--ink));border-color:var(--gold);color:var(--cream);box-shadow:0 6px 24px rgba(184,150,90,0.2)}
+.rm-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.rm-arrow{font-size:.75rem;color:var(--gold);opacity:.85;transition:transform .2s}
+.roadmap-step-btn:hover .rm-arrow{transform:translateX(2px)}
+.roadmap-step-btn.is-active .rm-arrow{opacity:1}
+.roadmap-hint{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.85rem;display:flex;align-items:center;gap:.45rem}
+.card-toggle-bar{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.3rem;background:var(--ink-2);border:1px solid var(--gold-border);border-radius:4px;margin-bottom:.25rem}
+.card-tab{padding:.55rem .5rem;border:none;border-radius:3px;background:transparent;color:rgba(245,244,240,0.82);font-family:var(--ff-sans);font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:all .22s var(--ease);text-align:center}
+.card-tab.is-active{background:linear-gradient(135deg,#b8965a,#d4b07a,#b8965a);color:var(--ink);box-shadow:0 3px 14px rgba(184,150,90,0.32)}
+.card-tab:not(.is-active).card-tab-hint{border:1px solid rgba(184,150,90,0.42);animation:hintPulse 2.8s ease-in-out infinite}
+.card-tab:not(.is-active):hover{color:var(--cream);background:rgba(184,150,90,0.12)}
+.rm-num{font-family:var(--ff-serif);font-size:1.25rem;color:var(--gold);line-height:1;font-weight:600}
+.rm-name{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.25}
+.roadmap-progress{height:2px;background:rgba(245,244,240,0.1);border-radius:2px;margin-bottom:1.75rem;overflow:hidden}
+.roadmap-progress-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));width:25%;transition:width .35s var(--ease)}
+.roadmap-panel{min-height:150px}
+.roadmap-panel-kicker{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.roadmap-panel h3{font-family:var(--ff-serif);font-size:1.75rem;font-weight:300;color:var(--cream);margin-bottom:.65rem;line-height:1.15}
+.roadmap-panel p{font-size:.92rem;color:rgba(245,244,240,0.90);line-height:1.7;margin-bottom:1rem}
+.roadmap-panel-meta{display:inline-flex;align-items:center;gap:.45rem;font-size:.74rem;color:var(--gold);background:var(--gold-faint);border:1px solid var(--gold-border);padding:.35rem .75rem;border-radius:2px;font-weight:600}
+
+.docs-card{background:var(--ink-2);border:1px solid var(--gold-border);border-radius:4px;padding:2.25rem;position:sticky;top:5.5rem}
+.docs-kicker{font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.docs-card h3{font-family:var(--ff-serif);font-size:1.65rem;font-weight:300;color:var(--cream);margin-bottom:.5rem;line-height:1.15}
+.docs-sub{font-size:.84rem;color:rgba(245,244,240,0.84);margin-bottom:1.5rem;line-height:1.6}
+.docs-list{list-style:none;display:flex;flex-direction:column;gap:.9rem;margin-bottom:1.5rem}
+.docs-list li{display:flex;align-items:flex-start;gap:.65rem;font-size:.88rem;color:rgba(245,244,240,0.82);line-height:1.45}
+.docs-list li::before{content:"✓";color:var(--gold);font-weight:700;flex-shrink:0}
+.docs-note{font-size:.78rem;color:rgba(245,244,240,0.84);background:rgba(245,244,240,0.03);border-left:2px solid var(--gold);padding:.75rem 1rem;line-height:1.55;margin-bottom:1.5rem}
+.docs-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.95rem 1.25rem;background:var(--gold);color:var(--ink);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;transition:background .2s}
+.docs-cta:hover{background:var(--gold-light)}
+
+@media(max-width:1024px){
+  .authority-inner{grid-template-columns:1fr;gap:1.5rem}
+  .auth-sep{display:none}
+  .auth-logos{justify-content:center;border-top:1px solid var(--border);padding-top:1.5rem}
+  .roadmap-grid{grid-template-columns:1fr}
+  .docs-card{position:static}
+}
+@media(max-width:768px){
+  .authority-band{padding:1.75rem 1.5rem}
+  .auth-stats{grid-template-columns:1fr 1fr;gap:1rem}
+  .auth-stat{flex-direction:column;text-align:center;gap:.35rem}
+  .roadmap-section{padding:4.5rem 1.5rem}
+  .roadmap-card,.docs-card{padding:1.5rem}
+  .roadmap-tabs{grid-template-columns:1fr 1fr}
+}
 
 /* Tarjeta base */
 .pc{background:var(--ink);border:1px solid rgba(184,150,90,0.22);border-radius:6px;padding:2.5rem 2rem;display:flex;flex-direction:column;gap:1.5rem;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
@@ -249,26 +333,26 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 
 .pc-tipo{font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.85}
 .pc-nombre{font-family:var(--ff-serif);font-size:1.65rem;color:var(--cream);font-weight:300;line-height:1.1}
-.pc-desc{font-size:.85rem;color:rgba(245,244,240,0.52);line-height:1.62}
+.pc-desc{font-size:.85rem;color:rgba(245,244,240,0.84);line-height:1.62}
 .pc-price-wrap{padding:1.25rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .pc-price-row{display:flex;align-items:baseline;gap:.3rem}
 .pc-cur{font-size:.95rem;color:var(--gold);font-weight:600;margin-top:.35rem}
 .pc-num{font-family:var(--ff-serif);font-size:3.25rem;color:var(--cream);line-height:1;letter-spacing:-.04em}
-.pc-period{font-size:.82rem;color:rgba(245,244,240,0.38)}
-.pc-lista{font-size:.75rem;color:rgba(245,244,240,0.28);text-decoration:line-through;margin-top:.25rem;display:block}
+.pc-period{font-size:.82rem;color:rgba(245,244,240,0.90)}
+.pc-lista{font-size:.75rem;color:rgba(245,244,240,0.90);text-decoration:line-through;margin-top:.25rem;display:block}
 .pc-consultar{font-family:var(--ff-serif);font-size:1.8rem;color:var(--gold);font-style:italic;line-height:1;padding:1.25rem 0;border-top:1px solid var(--gold-border);border-bottom:1px solid var(--gold-border)}
 .pc-consultar-sub{font-family:var(--ff-sans);font-size:.72rem;color:rgba(184,150,90,0.65);letter-spacing:.06em;text-transform:uppercase;margin-top:.35rem;display:block}
 .pc-features{list-style:none;display:flex;flex-direction:column;gap:.6rem;flex:1}
-.pc-features li{font-size:.86rem;color:rgba(245,244,240,0.68);display:flex;align-items:flex-start;gap:.55rem;line-height:1.45}
+.pc-features li{font-size:.86rem;color:rgba(245,244,240,0.90);display:flex;align-items:flex-start;gap:.55rem;line-height:1.45}
 .pc-features li::before{content:"✓";color:var(--gold);font-size:.8rem;flex-shrink:0;font-weight:700;margin-top:.1rem}
 .pc-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.25rem;border-radius:4px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:all .25s var(--ease);margin-top:auto}
 .pc-btn-primary{background:var(--gold);color:var(--ink);box-shadow:0 4px 20px rgba(184,150,90,0.25)}
 .pc-btn-primary:hover{background:var(--gold-light);box-shadow:0 8px 32px rgba(184,150,90,0.45);transform:translateY(-1px)}
 .pc-btn-contado{background:linear-gradient(135deg,#9a7a42,var(--gold-light),#b8965a);background-size:200% auto;color:var(--ink);box-shadow:0 4px 24px rgba(184,150,90,0.35);animation:shimmer 3s linear infinite}
 .pc-btn-contado:hover{box-shadow:0 8px 36px rgba(184,150,90,0.55);transform:translateY(-1px)}
-.pc-btn-outline{background:transparent;color:rgba(245,244,240,0.72);border:1px solid rgba(184,150,90,0.3)}
+.pc-btn-outline{background:transparent;color:rgba(245,244,240,0.90);border:1px solid rgba(184,150,90,0.3)}
 .pc-btn-outline:hover{border-color:var(--gold);color:var(--cream);background:rgba(184,150,90,0.05)}
-.precio-nota{padding:1.1rem 1.5rem;background:rgba(74,222,128,0.04);border:1px solid rgba(74,222,128,0.15);border-radius:4px;font-size:.83rem;color:rgba(245,244,240,0.62);line-height:1.65}
+.precio-nota{padding:1.1rem 1.5rem;background:rgba(74,222,128,0.04);border:1px solid rgba(74,222,128,0.15);border-radius:4px;font-size:.83rem;color:rgba(245,244,240,0.84);line-height:1.65}
 .precio-nota strong{color:var(--cream)}
 
 /* INCLUYE */
@@ -279,7 +363,7 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .incluye-item:hover{background:rgba(22,24,36,1)}
 .inc-icon{width:2.5rem;height:2.5rem;background:var(--gold-faint);border:1px solid var(--gold-border);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
 .incluye-item h4{font-family:var(--ff-serif);font-size:1.1rem;color:var(--cream);font-weight:600;margin-bottom:.3rem}
-.incluye-item p{font-size:.84rem;color:rgba(245,244,240,0.52);line-height:1.6}
+.incluye-item p{font-size:.84rem;color:rgba(245,244,240,0.84);line-height:1.6}
 
 /* TESTIMONIOS */
 .testimonios-section{padding:7rem 3rem;background:var(--ink-2);border-top:1px solid var(--border)}
@@ -291,7 +375,7 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .tc-texto{font-family:var(--ff-serif);font-size:1.08rem;color:rgba(245,244,240,0.82);font-weight:300;line-height:1.68;font-style:italic;flex:1}
 .tc-footer{display:flex;justify-content:space-between;align-items:flex-end;padding-top:.75rem;border-top:1px solid var(--border)}
 .tc-nombre{font-size:.88rem;color:var(--cream);font-weight:600}
-.tc-tipo{font-size:.73rem;color:rgba(245,244,240,0.38);margin-top:.15rem}
+.tc-tipo{font-size:.73rem;color:rgba(245,244,240,0.90);margin-top:.15rem}
 .tc-badge{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--gold-faint);border:1px solid var(--gold-border);padding:.22rem .6rem;border-radius:2px;white-space:nowrap}
 
 /* FAQ */
@@ -305,7 +389,7 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .faq-q::-webkit-details-marker{display:none}
 .faq-icon{color:var(--gold);font-size:1.25rem;font-weight:300;flex-shrink:0;transition:transform .32s var(--ease)}
 .faq-item[open] .faq-icon{transform:rotate(45deg)}
-.faq-a{padding:.85rem 1.5rem 1.25rem;font-size:.88rem;color:rgba(245,244,240,0.58);line-height:1.78;border-top:1px solid var(--border)}
+.faq-a{padding:.85rem 1.5rem 1.25rem;font-size:.88rem;color:rgba(245,244,240,0.84);line-height:1.78;border-top:1px solid var(--border)}
 .faq-a strong{color:var(--cream)}
 
 /* ELEGIRNOS */
@@ -317,9 +401,9 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .elegirnos-img-wrap::after{content:"";position:absolute;inset:0;border:1px solid var(--gold-border);border-radius:4px;pointer-events:none;z-index:2}
 .elegirnos-content h2{font-family:var(--ff-serif);font-size:clamp(2rem,3vw,3.2rem);font-weight:300;line-height:1.05;letter-spacing:-.02em;color:var(--cream);margin-bottom:1.25rem}
 .elegirnos-content h2 em{font-style:italic;color:var(--gold)}
-.elegirnos-content p{font-size:.95rem;color:rgba(245,244,240,0.58);line-height:1.75;margin-bottom:1.75rem}
+.elegirnos-content p{font-size:.95rem;color:rgba(245,244,240,0.84);line-height:1.75;margin-bottom:1.75rem}
 .elegirnos-items{display:flex;flex-direction:column;gap:.85rem;margin-bottom:2rem}
-.elegirnos-item{display:flex;align-items:flex-start;gap:.75rem;font-size:.88rem;color:rgba(245,244,240,0.68);line-height:1.5}
+.elegirnos-item{display:flex;align-items:flex-start;gap:.75rem;font-size:.88rem;color:rgba(245,244,240,0.90);line-height:1.5}
 .elegirnos-item::before{content:"→";color:var(--gold);flex-shrink:0;font-size:.82rem;margin-top:.1rem}
 .elegirnos-cta{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.75rem;background:var(--gold);color:var(--ink);border-radius:2px;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,transform .15s}
 .elegirnos-cta:hover{background:var(--gold-light);transform:translateY(-1px)}
@@ -331,7 +415,7 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .pdf-content{flex:1}
 .pdf-content h3{font-family:var(--ff-serif);font-size:1.25rem;color:var(--cream);font-weight:300;margin-bottom:.3rem}
 .pdf-content h3 em{font-style:italic;color:var(--gold)}
-.pdf-content p{font-size:.82rem;color:rgba(245,244,240,0.46);line-height:1.55}
+.pdf-content p{font-size:.82rem;color:rgba(245,244,240,0.90);line-height:1.55}
 .pdf-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.25rem;background:transparent;color:var(--gold);border:1px solid var(--gold-border);border-radius:2px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:background .2s,box-shadow .2s;flex-shrink:0}
 .pdf-btn:hover{background:var(--gold-faint);box-shadow:0 4px 16px rgba(184,150,90,0.15)}
 
@@ -341,20 +425,20 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .cta-final-inner{max-width:580px;margin:0 auto;position:relative;z-index:2}
 .cta-h2{font-family:var(--ff-serif);font-size:clamp(2.5rem,4vw,4rem);font-weight:300;line-height:1.02;letter-spacing:-.03em;color:var(--cream);margin-bottom:.85rem}
 .cta-h2 em{font-style:italic;color:var(--gold)}
-.cta-lead{font-size:1rem;color:rgba(245,244,240,0.58);line-height:1.72;margin-bottom:2.25rem}
+.cta-lead{font-size:1rem;color:rgba(245,244,240,0.84);line-height:1.72;margin-bottom:2.25rem}
 .cta-actions{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.5rem}
 .btn-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.75rem;background:var(--gold);color:var(--ink);border-radius:2px;font-weight:700;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 28px rgba(184,150,90,0.25)}
 .btn-cta:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 40px rgba(184,150,90,0.4)}
 .btn-cta-text{display:flex;flex-direction:column;gap:.1rem;text-align:left}
 .btn-cta-label{font-size:.92rem;font-weight:700}
 .btn-cta-sub{font-size:.7rem;font-weight:400;opacity:.7}
-.btn-tel{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.9rem;color:rgba(245,244,240,0.70);border:1px solid var(--border);border-radius:2px;font-size:.9rem;font-weight:500;transition:border-color .2s,color .2s}
+.btn-tel{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.9rem;color:rgba(245,244,240,0.90);border:1px solid var(--border);border-radius:2px;font-size:.9rem;font-weight:500;transition:border-color .2s,color .2s}
 .btn-tel:hover{border-color:var(--gold-border);color:var(--cream)}
-.cta-trust{font-size:.7rem;color:rgba(245,244,240,0.28);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.cta-trust{font-size:.7rem;color:rgba(245,244,240,0.90);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.5rem}
 
 footer{background:var(--ink);border-top:1px solid var(--border);padding:2rem 3rem;text-align:center}
-footer p{font-size:.74rem;color:rgba(245,244,240,0.26);line-height:1.65}
-footer a{color:rgba(245,244,240,0.26);text-decoration:underline}
+footer p{font-size:.74rem;color:rgba(245,244,240,0.90);line-height:1.65}
+footer a{color:rgba(245,244,240,0.90);text-decoration:underline}
 .wa-float{position:fixed;bottom:1.75rem;right:1.75rem;z-index:500;width:3.5rem;height:3.5rem;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:transform .25s var(--ease),box-shadow .25s}
 .wa-float:hover{transform:scale(1.12);box-shadow:0 6px 30px rgba(37,211,102,0.58)}
 .wa-float svg{width:1.65rem;height:1.65rem}
@@ -364,6 +448,7 @@ footer a{color:rgba(245,244,240,0.26);text-decoration:underline}
 @media(max-width:1024px){.precios-grid{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}.form-section-inner{grid-template-columns:1fr;gap:3rem}.elegirnos-inner{grid-template-columns:1fr;gap:3rem}.testimonios-grid{grid-template-columns:1fr}.incluye-grid{grid-template-columns:1fr}}
 @media(max-width:768px){nav{padding:.85rem 1.5rem}.nav-tel{display:none}.hero-content{padding:1.75rem 1.5rem 2rem}.hero-h1{font-size:2.5rem}.form-section,.precios-section,.incluye-section,.testimonios-section,.faq-section,.elegirnos,.pdf-section,.cta-final{padding:4.5rem 1.5rem}.pdf-inner{flex-direction:column;gap:1.25rem;padding:1.5rem}.precios-grid{max-width:100%}.hero-ctas{max-width:100%}}
 </style>
+<TrackingHead />
 </head>
 <body>
 <div class="topbar">Consulta sin cargo · Respuesta en minutos · 100% digital en CABA</div>
@@ -371,8 +456,8 @@ footer a{color:rgba(245,244,240,0.26);text-decoration:underline}
 <nav id="nav">
   <a href="/" class="nav-logo">divorcios<span>.ar</span></a>
   <div class="nav-right">
-    <a href="tel:1159360995" class="nav-tel">11-5936-0995</a>
-    <a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener" class="nav-cta">💬 Consultar</a>
+    <a href="tel:+5491159360995" class="nav-tel">11-5936-0995</a>
+    <a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener noreferrer" class="nav-cta">💬 Consultar</a>
   </div>
 </nav>
 <section class="hero">
@@ -385,32 +470,308 @@ footer a{color:rgba(245,244,240,0.26);text-decoration:underline}
       <div class="live-row"><div class="live-dot"></div><span class="live-text">Atendiendo consultas ahora</span></div>
       <div class="hero-kicker">Honorarios transparentes · Junio 2026</div>
       <h1 class="hero-h1">¿Cuánto cuesta<br/>un divorcio<br/>en <em>CABA?</em></h1>
-      <p class="hero-sub"><strong>Precio fijo por escrito antes de empezar.</strong> Conjunto desde $125.000/mes · Unilateral desde $149.000/mes. 12 cuotas fijas en pesos, sin ajuste. Abogados matriculados CPACF con más de 15 años de experiencia.</p>
+      <p class="hero-sub"><strong>Precio fijo por escrito antes de empezar.</strong> Bilateral desde {PRECIOS.mutuoContado.formateado} en efectivo ({PRECIOS.mutuoCuotas.conPeriodo} en 12 cuotas s/interés) · Unilateral desde {PRECIOS.unilateralContado.formateado} ({PRECIOS.unilateralCuotas.conPeriodo}).</p>
       <div class="hero-precios">
         <div class="hero-precio-item">
-          <span class="hero-precio-label">Conjunto desde</span>
-          <span class="hero-precio-num"><sup>$</sup>125.000</span>
-          <span class="hero-precio-period">por mes · 12 cuotas</span>
+          <span class="hero-precio-label">Bilateral · Efectivo / 1 pago</span>
+          <span class="hero-precio-num"><sup>$</sup>949.000</span>
+          <span class="hero-precio-period">o 12 cuotas s/interés de {PRECIOS.mutuoCuotas.formateado}</span>
         </div>
         <div class="hero-precio-sep"></div>
         <div class="hero-precio-item">
-          <span class="hero-precio-label">Unilateral desde</span>
-          <span class="hero-precio-num"><sup>$</sup>149.000</span>
-          <span class="hero-precio-period">por mes · 12 cuotas</span>
+          <span class="hero-precio-label">Unilateral · Efectivo / 1 pago</span>
+          <span class="hero-precio-num"><sup>$</sup>1.249.000</span>
+          <span class="hero-precio-period">o 12 cuotas s/interés de {PRECIOS.unilateralCuotas.formateado}</span>
         </div>
       </div>
       <div class="hero-ctas">
-        <a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener" class="btn-hero-main">
+        <a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener noreferrer" class="btn-hero-main">
           <div class="btn-hero-main-text"><span class="btn-hero-main-label">💬 Ver precio para mi caso</span><span class="btn-hero-main-sub">Sin cargo · Respuesta inmediata</span></div>
           <span>→</span>
         </a>
-        <a href="tel:1159360995" class="btn-hero-sec">📞 Llamar: 11-5936-0995</a>
+        <a href="tel:+5491159360995" class="btn-hero-sec">📞 Llamar: 11-5936-0995</a>
       </div>
-      <p class="hero-disclaimer">🔒 100% confidencial · Primera consulta sin cargo</p>
+      <p class="hero-disclaimer">🔒 100% confidencial · Primera consulta sin cargo · * Tasa de justicia no incluida</p>
     </div>
   </div>
 </section>
-<section class="form-section">
+
+<!-- BANDA DE RESPALDO INSTITUCIONAL -->
+<section class="authority-band" aria-label="Respaldo y jurisdicción">
+  <div class="authority-inner">
+    <div class="auth-stats">
+      <div class="auth-stat">
+        <span class="auth-val">100%</span>
+        <span class="auth-label">Digital · Sin ir a Tribunales</span>
+      </div>
+      <div class="auth-stat">
+        <span class="auth-val">CABA</span>
+        <span class="auth-label">Cobertura todos los barrios</span>
+      </div>
+    </div>
+    <div class="auth-sep"></div>
+    <div class="auth-logos">
+      <div class="auth-logo-item" title="Universidad de Buenos Aires — Abogados">
+        <img src="/img/logo-uba.png" alt="UBA Abogados" width="44" height="44" loading="lazy"/>
+        <span>UBA Abogados</span>
+      </div>
+      <div class="auth-logo-item" title="Colegio Público de Abogados de la Capital Federal">
+        <img src="/img/logo-cpacf.png" alt="CPACF" width="44" height="44" loading="lazy"/>
+        <span>CPACF</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="proof-bar">
+  <div class="proof-inner">
+    <div class="proof-item"><span class="proof-num">+250</span><span class="proof-label">divorcios resueltos</span></div>
+    <div class="proof-sep"></div>
+    <div class="proof-item"><span class="proof-num">100%</span><span class="proof-label">precio fijo por escrito</span></div>
+    <div class="proof-sep"></div>
+    <div class="proof-item"><span class="proof-num">15+</span><span class="proof-label">años de experiencia</span></div>
+    <div class="proof-sep"></div>
+    <div class="proof-item"><span class="proof-num">$0</span><span class="proof-label">primera consulta</span></div>
+  </div>
+</div>
+<section class="precios-section">
+  <div class="precios-inner">
+    <div class="precios-head reveal">
+      <div class="section-kicker">Honorarios 2026</div>
+      <h2 class="section-title">Cuánto cuesta el divorcio<br/><em>según su situación</em></h2>
+    </div>
+
+    <div class="precios-grid">
+      <div class="pc featured reveal" data-card-pricing>
+        <div class="pc-badge">★ Opción recomendada</div>
+        <div class="pc-tipo">Ambos de acuerdo</div>
+        <div class="pc-nombre">Divorcio Bilateral<br/>Mutuo Acuerdo</div>
+        <p class="pc-desc">Ambos cónyuges de acuerdo. La opción más rápida y económica. Patrocinio de ambas partes por el mismo estudio.</p>
+
+        <div class="card-toggle-bar" role="tablist" aria-label="Forma de pago Bilateral">
+          <button type="button" role="tab" aria-selected="true" data-plan-btn="contado" class="card-tab is-active">★ Efectivo / 1 pago</button>
+          <button type="button" role="tab" aria-selected="false" data-plan-btn="cuotas" class="card-tab card-tab-hint">💳 12 Cuotas s/int →</button>
+        </div>
+
+        <div class="pc-price-wrap" data-view="contado">
+          <div class="pc-tachado-row">
+            <span class="pc-tachado">{PRECIOS.mutuoContado.tachado}</span>
+            <span class="pc-ahorro-badge">Ahorrás {PRECIOS.mutuoContado.ahorro}</span>
+          </div>
+          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">949.000</span><span class="pc-period">efectivo / 1 pago</span></div>
+          <p class="pc-best-note">★ Mejor precio garantizado por escrito</p>
+        </div>
+        <div class="pc-price-wrap is-hidden" data-view="cuotas">
+          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">125.000</span><span class="pc-period">/mes</span></div>
+          <span class="pc-consultar-sub" style="text-transform:none;color:rgba(245,244,240,0.84)">12 cuotas s/interés c/tarjeta · Final {PRECIOS.mutuoCuotas.total12Cuotas}</span>
+        </div>
+        <ul class="pc-features">
+          <li>Un estudio para ambos cónyuges</li>
+          <li>Convenio regulador incluido</li>
+          <li>Inscripción de sentencia incluida</li>
+          <li>Resolución: 15 días a 6 meses</li>
+          <li>100% digital — sin ir al juzgado</li>
+        </ul>
+        <a
+          href="https://wa.me/5491159360995?text=Hola%2C%20estamos%20de%20acuerdo%20en%20divorciarnos.%20Quiero%20consultar%20el%20plan%20Bilateral%20en%20efectivo%20%2F%20un%20pago%20(%24949.000)."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-contado="https://wa.me/5491159360995?text=Hola%2C%20estamos%20de%20acuerdo%20en%20divorciarnos.%20Quiero%20consultar%20el%20plan%20Bilateral%20en%20efectivo%20%2F%20un%20pago%20(%24949.000)."
+          data-wa-cuotas="https://wa.me/5491159360995?text=Hola%2C%20estamos%20de%20acuerdo%20en%20divorciarnos.%20Quiero%20consultar%20el%20plan%20Bilateral%20en%2012%20cuotas%20sin%20inter%C3%A9s%20de%20%24125.000%2Fmes."
+          class="pc-btn pc-btn-primary"
+        >💬 Consultar Bilateral →</a>
+      </div>
+
+      <div class="pc reveal" data-card-pricing>
+        <div class="pc-tipo">El otro no coopera</div>
+        <div class="pc-nombre">Divorcio Unilateral</div>
+        <p class="pc-desc">Cuando el otro cónyuge no quiere firmar, no coopera o no se sabe dónde está. No requiere su acuerdo.</p>
+
+        <div class="card-toggle-bar" role="tablist" aria-label="Forma de pago Unilateral">
+          <button type="button" role="tab" aria-selected="true" data-plan-btn="contado" class="card-tab is-active">★ Efectivo / 1 pago</button>
+          <button type="button" role="tab" aria-selected="false" data-plan-btn="cuotas" class="card-tab card-tab-hint">💳 12 Cuotas s/int →</button>
+        </div>
+
+        <div class="pc-price-wrap" data-view="contado">
+          <div class="pc-tachado-row">
+            <span class="pc-tachado">{PRECIOS.unilateralContado.tachado}</span>
+            <span class="pc-ahorro-badge">Ahorrás {PRECIOS.unilateralContado.ahorro}</span>
+          </div>
+          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">1.249.000</span><span class="pc-period">efectivo / 1 pago</span></div>
+          <p class="pc-best-note">★ Mejor precio garantizado por escrito</p>
+        </div>
+        <div class="pc-price-wrap is-hidden" data-view="cuotas">
+          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">149.900</span><span class="pc-period">/mes</span></div>
+          <span class="pc-consultar-sub" style="text-transform:none;color:rgba(245,244,240,0.84)">12 cuotas s/interés c/tarjeta · Final {PRECIOS.unilateralCuotas.total12Cuotas}</span>
+        </div>
+        <ul class="pc-features">
+          <li>Sin acuerdo del otro cónyuge</li>
+          <li>Notificación judicial incluida</li>
+          <li>Convenio regulador incluido</li>
+          <li>Inscripción de sentencia incluida</li>
+          <li>Gestión 100% digital</li>
+        </ul>
+        <a
+          href="https://wa.me/5491159360995?text=Hola%2C%20quiero%20iniciar%20un%20divorcio%20unilateral%20en%20efectivo%20%2F%20un%20pago%20(%241.249.000)."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-contado="https://wa.me/5491159360995?text=Hola%2C%20quiero%20iniciar%20un%20divorcio%20unilateral%20en%20efectivo%20%2F%20un%20pago%20(%241.249.000)."
+          data-wa-cuotas="https://wa.me/5491159360995?text=Hola%2C%20quiero%20iniciar%20un%20divorcio%20unilateral%20en%2012%20cuotas%20sin%20inter%C3%A9s%20de%20%24149.900%2Fmes."
+          class="pc-btn pc-btn-outline"
+        >💬 Consultar Unilateral →</a>
+      </div>
+    </div>
+    <p class="precio-nota-margen">* Tasa de justicia no incluida en honorarios.</p>
+  </div>
+</section>
+
+<!-- HOJA DE RUTA EN 4 PASOS + DOCUMENTACIÓN -->
+<section class="roadmap-section" data-roadmap>
+  <div class="roadmap-inner">
+    <div class="roadmap-head reveal">
+      <div class="section-kicker">Cómo funciona</div>
+      <h2 class="section-title">El proceso completo en <em>4 pasos simples</em></h2>
+      <p class="roadmap-lead">Sin ir a Tribunales ni audiencias presenciales. Hacé clic en cada etapa para ver qué hacemos por vos.</p>
+    </div>
+
+    <div class="roadmap-grid">
+      <div class="roadmap-card reveal">
+        <p class="roadmap-hint">👆 Tocá cada etapa para ver qué hacemos</p>
+        <div class="roadmap-tabs" role="tablist" aria-label="Etapas del divorcio">
+          <button type="button" role="tab" aria-selected="true" class="roadmap-step-btn is-active" data-rm-btn="1">
+            <div class="rm-top"><span class="rm-num">01</span><span class="rm-arrow">→</span></div>
+            <span class="rm-name">Consulta y documentación</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="roadmap-step-btn" data-rm-btn="2">
+            <div class="rm-top"><span class="rm-num">02</span><span class="rm-arrow">→</span></div>
+            <span class="rm-name">Redacción de escritos</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="roadmap-step-btn" data-rm-btn="3">
+            <div class="rm-top"><span class="rm-num">03</span><span class="rm-arrow">→</span></div>
+            <span class="rm-name">Firma</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="roadmap-step-btn" data-rm-btn="4">
+            <div class="rm-top"><span class="rm-num">04</span><span class="rm-arrow">→</span></div>
+            <span class="rm-name">Presentación e inscripción</span>
+          </button>
+        </div>
+
+        <div class="roadmap-progress">
+          <div class="roadmap-progress-bar" data-rm-bar></div>
+        </div>
+
+        <div class="roadmap-panel" data-rm-panel="1">
+          <div class="roadmap-panel-kicker">Paso 1 de 4 · Inicio inmediato</div>
+          <h3>Consulta gratuita y envío de documentación</h3>
+          <p>Nos escribís por WhatsApp, evaluamos tu caso sin cargo y te entregamos el presupuesto fijo por escrito. Solo nos enviás foto o PDF del DNI y la partida de matrimonio por WhatsApp.</p>
+          <span class="roadmap-panel-meta">⏱ En el día · 100% online</span>
+        </div>
+
+        <div class="roadmap-panel is-hidden" data-rm-panel="2">
+          <div class="roadmap-panel-kicker">Paso 2 de 4 · Estrategia legal</div>
+          <h3>Redacción de la demanda y Convenio Regulador</h3>
+          <p>Nuestros abogados matriculados redactan la petición de divorcio y la propuesta o Convenio Regulador protegiendo tus derechos sobre bienes, vivienda e hijos si los hubiera.</p>
+          <span class="roadmap-panel-meta">⚖️ Redacción a medida · Revisión previa con vos</span>
+        </div>
+
+        <div class="roadmap-panel is-hidden" data-rm-panel="3">
+          <div class="roadmap-panel-kicker">Paso 3 de 4 · Suscripción</div>
+          <h3>Firma de la documentación</h3>
+          <p>Coordinamos un turno rápido para firmar en nuestro estudio en CABA —o gestionamos firma a distancia si no podés acercarte. En divorcios bilaterales pueden firmar juntos o por separado.</p>
+          <span class="roadmap-panel-meta">✍️ Una sola firma · Sin ir a Tribunales</span>
+        </div>
+
+        <div class="roadmap-panel is-hidden" data-rm-panel="4">
+          <div class="roadmap-panel-kicker">Paso 4 de 4 · Cierre definitivo</div>
+          <h3>Presentación judicial, sentencia e inscripción</h3>
+          <p>Ingresamos el expediente digital ante el Juzgado de Familia de CABA, te informamos cada avance hasta el dictado de la sentencia y realizamos la inscripción en el Registro Civil.</p>
+          <span class="roadmap-panel-meta">📜 Sentencia inscripta · Certificado oficial</span>
+        </div>
+      </div>
+
+      <aside class="docs-card reveal">
+        <div class="docs-kicker">Para empezar hoy</div>
+        <h3>Documentación necesaria</h3>
+        <p class="docs-sub">No necesitás tener todo para hacer la consulta inicial. Te orientamos si falta algún papel.</p>
+        <ul class="docs-list">
+          <li>DNI de quien inicia el trámite (y de ambos si es bilateral).</li>
+          <li>Partida o Acta de Matrimonio actualizada.</li>
+          <li>Partidas de nacimiento de los hijos (solo si hay hijos menores).</li>
+        </ul>
+        <div class="docs-note">
+          Si te casaste en otra provincia o en el exterior, también podemos tramitarlo en CABA (con legalización o apostilla según el caso).
+        </div>
+        <a href="https://wa.me/5491159360995?text=Hola%2C%20tengo%20dudas%20sobre%20la%20documentaci%C3%B3n%20para%20iniciar%20el%20divorcio%20en%20CABA." target="_blank" rel="noopener noreferrer" class="docs-cta">
+          💬 Consultar sobre mis documentos →
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="incluye-section">
+  <div class="incluye-inner">
+    <div class="reveal"><div class="section-kicker">Sin sorpresas</div><h2 class="section-title">¿Qué incluye<br/><em>el precio?</em></h2></div>
+    <div class="incluye-grid">
+      <div class="incluye-item reveal"><div class="inc-icon">📄</div><div><h4>Convenio de honorarios escrito</h4><p>El precio se fija antes de iniciar y no puede cambiar aunque el proceso demore más de lo previsto.</p></div></div>
+      <div class="incluye-item reveal"><div class="inc-icon">⚖️</div><div><h4>Representación legal completa</h4><p>Gestión integral del expediente ante el juzgado de familia de CABA. Sin que usted tenga que hacer nada.</p></div></div>
+      <div class="incluye-item reveal"><div class="inc-icon">📋</div><div><h4>Convenio regulador</h4><p>Redacción del acuerdo incluida para casos sin complejidad patrimonial. Si hay bienes, consultar.</p></div></div>
+      <div class="incluye-item reveal"><div class="inc-icon">💬</div><div><h4>Seguimiento por WhatsApp</h4><p>Acceso directo al abogado de su caso. Le avisamos cada novedad del expediente sin que tenga que preguntar.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="testimonios-section">
+  <div class="testimonios-inner">
+    <div class="reveal"><div class="section-kicker">Lo que dicen nuestros clientes</div><h2 class="section-title">Resultados <em>reales</em></h2></div>
+    <div class="testimonios-grid">
+      <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-texto">"Pensé que el divorcio iba a ser traumático y costoso. En tres meses todo estaba resuelto, el precio fue exactamente el acordado y nunca tuve que ir al juzgado."</p><div class="tc-footer"><div><p class="tc-nombre">María L.</p><p class="tc-tipo">Divorcio por mutuo acuerdo · CABA</p></div><span class="tc-badge">Google Review</span></div></div>
+      <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-texto">"Mi ex no quería saber nada del divorcio. Me explicaron que podía iniciarlo igual. En 8 meses tenía la sentencia. La comunicación por WhatsApp fue excelente."</p><div class="tc-footer"><div><p class="tc-nombre">Roberto P.</p><p class="tc-tipo">Divorcio unilateral · Buenos Aires</p></div><span class="tc-badge">Google Review</span></div></div>
+      <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-texto">"Teníamos un departamento y dudas sobre qué pasaba con los bienes. Todo quedó explicado y acordado desde el principio. Pagamos exactamente lo presupuestado."</p><div class="tc-footer"><div><p class="tc-nombre">Ana y Jorge C.</p><p class="tc-tipo">Divorcio con bienes · CABA</p></div><span class="tc-badge">Google Review</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="reveal"><div class="section-kicker">Preguntas frecuentes</div><h2 class="section-title">Todo sobre el<br/><em>costo del divorcio</em></h2></div>
+    <div class="faq-list">
+      <details class="faq-item reveal"><summary class="faq-q">¿Cuánto cuesta un divorcio en CABA en 2026?<span class="faq-icon">+</span></summary><p class="faq-a">El divorcio conjunto parte desde <strong>{PRECIOS.mutuoCuotas.formateado} por mes</strong> en cuotas o <strong>{PRECIOS.mutuoContado.formateado}</strong> en un pago. El unilateral desde <strong>{PRECIOS.unilateralCuotas.formateado} por mes</strong> en cuotas o <strong>{PRECIOS.unilateralContado.formateado}</strong> en un pago. El presupuesto exacto para su caso se da en la primera consulta gratuita y queda fijado por escrito.</p></details>
+      <details class="faq-item reveal"><summary class="faq-q">¿Hay costos adicionales además de los honorarios?<span class="faq-icon">+</span></summary><p class="faq-a">El único costo adicional es la tasa de justicia. En divorcios sin bienes a distribuir es un monto fijo de <strong>$4.700</strong> (Art. 6, Ley 23898 · CSJN). Si hay bienes, la tasa se calcula sobre el valor declarado. Siempre informamos el monto exacto antes de iniciar.</p></details>
+      <details class="faq-item reveal"><summary class="faq-q">¿El precio puede subir una vez iniciado el trámite?<span class="faq-icon">+</span></summary><p class="faq-a">No. Firmamos un convenio de honorarios <strong>antes de comenzar</strong> y ese precio es definitivo. No importa si el proceso demora más de lo previsto: el número acordado no cambia.</p></details>
+      <details class="faq-item reveal"><summary class="faq-q">¿Cuánto es el precio de contado?<span class="faq-icon">+</span></summary><p class="faq-a">El precio en efectivo o un pago es de <strong>{PRECIOS.mutuoContado.formateado}</strong> para divorcio de mutuo acuerdo y <strong>{PRECIOS.unilateralContado.formateado}</strong> para divorcio unilateral, menor al total del plan en cuotas.</p></details>
+      <details class="faq-item reveal"><summary class="faq-q">¿La primera consulta tiene costo?<span class="faq-icon">+</span></summary><p class="faq-a">No. La primera consulta es <strong>completamente gratuita y sin compromiso</strong>. Analizamos su situación y le damos el costo exacto para su caso. No tiene que contratar nada para recibir esa información.</p></details>
+    </div>
+  </div>
+</section>
+<section class="elegirnos">
+  <div class="elegirnos-inner">
+    <div class="elegirnos-img-wrap reveal">
+      <img src="/elegirnos.webp" alt="Equipo de Abogados AyG — Por qué elegirnos" loading="lazy" width="600" height="750"/>
+    </div>
+    <div class="elegirnos-content reveal">
+      <div class="section-kicker">Por qué elegirnos</div>
+      <h2>Más de 15 años<br/>resolviendo divorcios<br/><em>en CABA</em></h2>
+      <p>Somos un estudio jurídico especializado exclusivamente en divorcios y derecho de familia en la Ciudad Autónoma de Buenos Aires. Más de 250 familias confiaron en nosotros.</p>
+      <div class="elegirnos-items">
+        <div class="elegirnos-item">Precio fijo por escrito antes de empezar — sin sorpresas al terminar</div>
+        <div class="elegirnos-item">Abogados matriculados CPACF · T°124 F°535 y F°529</div>
+        <div class="elegirnos-item">Trámite 100% digital — no hay que ir al juzgado</div>
+        <div class="elegirnos-item">Respuesta inmediata por WhatsApp durante todo el proceso</div>
+        <div class="elegirnos-item">Especialización exclusiva en divorcios y familia en CABA</div>
+      </div>
+      <a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener noreferrer" class="elegirnos-cta">💬 Consultar sin cargo →</a>
+    </div>
+  </div>
+</section>
+<section class="pdf-section">
+  <div class="pdf-inner reveal">
+    <div class="pdf-icon">📄</div>
+    <div class="pdf-content">
+      <h3>Guía completa del <em>divorcio en CABA</em></h3>
+      <p>Honorarios, requisitos, plazos y preguntas frecuentes. Gratis, sin registro.</p>
+    </div>
+    <a href="/guia-divorcio-caba.pdf" class="pdf-btn" download>⬇ Descargar guía PDF</a>
+  </div>
+</section>
+<section class="form-section" id="presupuesto">
   <div class="form-section-inner">
     <div class="form-left reveal">
       <div class="section-kicker">Presupuesto gratuito</div>
@@ -418,7 +779,7 @@ footer a{color:rgba(245,244,240,0.26);text-decoration:underline}
       <p>Contenos su situación en segundos. Le respondemos con el costo total exacto antes de comprometerse a nada.</p>
       <div class="form-trust">
         <div class="form-trust-item"><span class="form-trust-icon">✓</span> Precio fijo por escrito — no puede subir</div>
-        <div class="form-trust-item"><span class="form-trust-icon">✓</span> 12 cuotas fijas en pesos sin ajuste</div>
+        <div class="form-trust-item"><span class="form-trust-icon">✓</span> 12 cuotas sin interés o descuento en efectivo</div>
         <div class="form-trust-item"><span class="form-trust-icon">✓</span> Primera consulta completamente gratuita</div>
         <div class="form-trust-item"><span class="form-trust-icon">✓</span> Abogados matriculados CPACF T°124</div>
         <div class="form-trust-item"><span class="form-trust-icon">✓</span> 100% confidencial · Secreto profesional</div>
@@ -451,151 +812,10 @@ footer a{color:rgba(245,244,240,0.26);text-decoration:underline}
           <div class="success-icon">✓</div>
           <h4>¡Abriendo WhatsApp!</h4>
           <p>Si no se abrió automáticamente, tocá el botón:</p>
-          <a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener" class="btn-form" style="display:flex;align-items:center;justify-content:center;margin-top:.5rem">Ir a WhatsApp →</a>
+          <a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener noreferrer" class="btn-form" style="display:flex;align-items:center;justify-content:center;margin-top:.5rem">Ir a WhatsApp →</a>
         </div>
       </div>
     </div>
-  </div>
-</section>
-<div class="proof-bar">
-  <div class="proof-inner">
-    <div class="proof-item"><span class="proof-num">+250</span><span class="proof-label">divorcios resueltos</span></div>
-    <div class="proof-sep"></div>
-    <div class="proof-item"><span class="proof-num">100%</span><span class="proof-label">precio fijo por escrito</span></div>
-    <div class="proof-sep"></div>
-    <div class="proof-item"><span class="proof-num">15+</span><span class="proof-label">años de experiencia</span></div>
-    <div class="proof-sep"></div>
-    <div class="proof-item"><span class="proof-num">$0</span><span class="proof-label">primera consulta</span></div>
-  </div>
-</div>
-<section class="precios-section">
-  <div class="precios-inner">
-    <div class="precios-head reveal">
-      <div class="section-kicker">Honorarios 2026</div>
-      <h2 class="section-title">Cuánto cuesta el divorcio<br/><em>según su situación</em></h2>
-    </div>
-    <div class="precios-grid">
-      <div class="pc featured reveal">
-        <div class="pc-badge">Más elegido</div>
-        <div class="pc-tipo">Ambos de acuerdo</div>
-        <div class="pc-nombre">Divorcio Conjunto<br/>Mutuo Acuerdo</div>
-        <p class="pc-desc">Ambos cónyuges de acuerdo. La opción más rápida y económica. Patrocinio de ambas partes por el mismo estudio.</p>
-        <div class="pc-price-wrap">
-          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">125.000</span><span class="pc-period">/mes</span></div>
-          <span class="pc-lista">precio de lista $150.000/mes</span>
-        </div>
-        <ul class="pc-features">
-          <li>12 cuotas fijas mensuales en pesos</li>
-          <li>Patrocinio de ambas partes incluido</li>
-          <li>Convenio regulador incluido</li>
-          <li>Inscripción de sentencia incluida</li>
-          <li>Resolución: 15 días a 6 meses</li>
-          <li>100% digital — sin ir al juzgado</li>
-        </ul>
-        <a href="https://wa.me/5491159360995?text=Hola%2C%20estamos%20de%20acuerdo%20en%20divorciarnos.%20%C2%BFCu%C3%A1nto%20cuesta%20el%20tr%C3%A1mite%20conjunto%3F" target="_blank" rel="noopener" class="pc-btn pc-btn-primary">💬 Consultar precio →</a>
-      </div>
-      <div class="pc contado reveal">
-        <div class="pc-badge-contado">★ Precio más bajo</div>
-        <div class="pc-tipo">Máximo ahorro</div>
-        <div class="pc-nombre">Pago de Contado</div>
-        <p class="pc-desc">Efectivo o hasta 2 cuotas. El precio total es menor que el plan en 12 cuotas. Aplica a cualquier modalidad.</p>
-        <div class="pc-price-wrap">
-          <div class="pc-consultar">Consultanos →</div>
-          <span class="pc-consultar-sub">Precio especial · Efectivo o 2 cuotas</span>
-        </div>
-        <ul class="pc-features">
-          <li>Precio total menor al plan en cuotas</li>
-          <li>Inicio inmediato del trámite</li>
-          <li>Precio fijo por escrito</li>
-          <li>Aplica a conjunto y unilateral</li>
-          <li>Prioridad de gestión</li>
-          <li>Todos los servicios incluidos</li>
-        </ul>
-        <a href="https://wa.me/5491159360995?text=Hola%2C%20quisiera%20saber%20el%20precio%20de%20contado%20del%20divorcio." target="_blank" rel="noopener" class="pc-btn pc-btn-contado">💬 Consultar precio de contado →</a>
-      </div>
-      <div class="pc reveal">
-        <div class="pc-tipo">El otro no coopera</div>
-        <div class="pc-nombre">Divorcio Unilateral</div>
-        <p class="pc-desc">Cuando el otro cónyuge no quiere firmar, no coopera o no se sabe dónde está. No requiere su acuerdo.</p>
-        <div class="pc-price-wrap">
-          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">149.000</span><span class="pc-period">/mes</span></div>
-          <span class="pc-lista">precio de lista $189.000/mes</span>
-        </div>
-        <ul class="pc-features">
-          <li>12 cuotas fijas mensuales en pesos</li>
-          <li>Sin acuerdo del otro cónyuge</li>
-          <li>Notificación judicial incluida</li>
-          <li>Convenio regulador incluido</li>
-          <li>Inscripción de sentencia incluida</li>
-          <li>Gestión 100% digital</li>
-        </ul>
-        <a href="https://wa.me/5491159360995?text=Hola%2C%20quiero%20iniciar%20un%20divorcio%20unilateral.%20%C2%BFCu%C3%A1nto%20cuesta%3F" target="_blank" rel="noopener" class="pc-btn pc-btn-outline">💬 Consultar precio →</a>
-      </div>
-    </div>
-    <div class="precio-nota reveal">✓ <strong>Tasa de justicia sin bienes: $4.700 fijos</strong> (Art. 6, Ley 23898 · CSJN). Único costo adicional a los honorarios. Monto exacto informado antes de iniciar.</div>
-  </div>
-</section>
-<section class="incluye-section">
-  <div class="incluye-inner">
-    <div class="reveal"><div class="section-kicker">Sin sorpresas</div><h2 class="section-title">¿Qué incluye<br/><em>el precio?</em></h2></div>
-    <div class="incluye-grid">
-      <div class="incluye-item reveal"><div class="inc-icon">📄</div><div><h4>Convenio de honorarios escrito</h4><p>El precio se fija antes de iniciar y no puede cambiar aunque el proceso demore más de lo previsto.</p></div></div>
-      <div class="incluye-item reveal"><div class="inc-icon">⚖️</div><div><h4>Representación legal completa</h4><p>Gestión integral del expediente ante el juzgado de familia de CABA. Sin que usted tenga que hacer nada.</p></div></div>
-      <div class="incluye-item reveal"><div class="inc-icon">📋</div><div><h4>Convenio regulador</h4><p>Redacción del acuerdo incluida para casos sin complejidad patrimonial. Si hay bienes, consultar.</p></div></div>
-      <div class="incluye-item reveal"><div class="inc-icon">💬</div><div><h4>Seguimiento por WhatsApp</h4><p>Acceso directo al abogado de su caso. Le avisamos cada novedad del expediente sin que tenga que preguntar.</p></div></div>
-    </div>
-  </div>
-</section>
-<section class="testimonios-section">
-  <div class="testimonios-inner">
-    <div class="reveal"><div class="section-kicker">Lo que dicen nuestros clientes</div><h2 class="section-title">Resultados <em>reales</em></h2></div>
-    <div class="testimonios-grid">
-      <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-texto">"Pensé que el divorcio iba a ser traumático y costoso. En tres meses todo estaba resuelto, el precio fue exactamente el acordado y nunca tuve que ir al juzgado."</p><div class="tc-footer"><div><p class="tc-nombre">María L.</p><p class="tc-tipo">Divorcio por mutuo acuerdo · CABA</p></div><span class="tc-badge">Google Review</span></div></div>
-      <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-texto">"Mi ex no quería saber nada del divorcio. Me explicaron que podía iniciarlo igual. En 8 meses tenía la sentencia. La comunicación por WhatsApp fue excelente."</p><div class="tc-footer"><div><p class="tc-nombre">Roberto P.</p><p class="tc-tipo">Divorcio unilateral · Buenos Aires</p></div><span class="tc-badge">Google Review</span></div></div>
-      <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-texto">"Teníamos un departamento y dudas sobre qué pasaba con los bienes. Todo quedó explicado y acordado desde el principio. Pagamos exactamente lo presupuestado."</p><div class="tc-footer"><div><p class="tc-nombre">Ana y Jorge C.</p><p class="tc-tipo">Divorcio con bienes · CABA</p></div><span class="tc-badge">Google Review</span></div></div>
-    </div>
-  </div>
-</section>
-<section class="faq-section">
-  <div class="faq-inner">
-    <div class="reveal"><div class="section-kicker">Preguntas frecuentes</div><h2 class="section-title">Todo sobre el<br/><em>costo del divorcio</em></h2></div>
-    <div class="faq-list">
-      <details class="faq-item reveal"><summary class="faq-q">¿Cuánto cuesta un divorcio en CABA en 2026?<span class="faq-icon">+</span></summary><p class="faq-a">El divorcio conjunto parte desde <strong>$125.000 por mes</strong> en 12 cuotas. El unilateral desde <strong>$149.000 por mes</strong> en 12 cuotas. Existe también precio especial de contado. El presupuesto exacto para su caso se da en la primera consulta gratuita y queda fijado por escrito.</p></details>
-      <details class="faq-item reveal"><summary class="faq-q">¿Hay costos adicionales además de los honorarios?<span class="faq-icon">+</span></summary><p class="faq-a">El único costo adicional es la tasa de justicia. En divorcios sin bienes a distribuir es un monto fijo de <strong>$4.700</strong> (Art. 6, Ley 23898 · CSJN). Si hay bienes, la tasa se calcula sobre el valor declarado. Siempre informamos el monto exacto antes de iniciar.</p></details>
-      <details class="faq-item reveal"><summary class="faq-q">¿El precio puede subir una vez iniciado el trámite?<span class="faq-icon">+</span></summary><p class="faq-a">No. Firmamos un convenio de honorarios <strong>antes de comenzar</strong> y ese precio es definitivo. No importa si el proceso demora más de lo previsto: el número acordado no cambia.</p></details>
-      <details class="faq-item reveal"><summary class="faq-q">¿Cuánto es el precio de contado?<span class="faq-icon">+</span></summary><p class="faq-a">El precio de contado (efectivo o hasta 2 cuotas) es menor al total del plan en 12 cuotas. El monto exacto se informa directamente por WhatsApp antes de iniciar el trámite.</p></details>
-      <details class="faq-item reveal"><summary class="faq-q">¿La primera consulta tiene costo?<span class="faq-icon">+</span></summary><p class="faq-a">No. La primera consulta es <strong>completamente gratuita y sin compromiso</strong>. Analizamos su situación y le damos el costo exacto para su caso. No tiene que contratar nada para recibir esa información.</p></details>
-    </div>
-  </div>
-</section>
-<section class="elegirnos">
-  <div class="elegirnos-inner">
-    <div class="elegirnos-img-wrap reveal">
-      <img src="/elegirnos.webp" alt="Equipo de Abogados AyG — Por qué elegirnos" loading="lazy" width="600" height="750"/>
-    </div>
-    <div class="elegirnos-content reveal">
-      <div class="section-kicker">Por qué elegirnos</div>
-      <h2>Más de 15 años<br/>resolviendo divorcios<br/><em>en CABA</em></h2>
-      <p>Somos un estudio jurídico especializado exclusivamente en divorcios y derecho de familia en la Ciudad Autónoma de Buenos Aires. Más de 250 familias confiaron en nosotros.</p>
-      <div class="elegirnos-items">
-        <div class="elegirnos-item">Precio fijo por escrito antes de empezar — sin sorpresas al terminar</div>
-        <div class="elegirnos-item">Abogados matriculados CPACF · T°124 F°535 y F°529</div>
-        <div class="elegirnos-item">Trámite 100% digital — no hay que ir al juzgado</div>
-        <div class="elegirnos-item">Respuesta inmediata por WhatsApp durante todo el proceso</div>
-        <div class="elegirnos-item">Especialización exclusiva en divorcios y familia en CABA</div>
-      </div>
-      <a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener" class="elegirnos-cta">💬 Consultar sin cargo →</a>
-    </div>
-  </div>
-</section>
-<section class="pdf-section">
-  <div class="pdf-inner reveal">
-    <div class="pdf-icon">📄</div>
-    <div class="pdf-content">
-      <h3>Guía completa del <em>divorcio en CABA</em></h3>
-      <p>Honorarios, requisitos, plazos y preguntas frecuentes. Gratis, sin registro.</p>
-    </div>
-    <a href="/guia-divorcio-caba.pdf" class="pdf-btn" download>⬇ Descargar guía PDF</a>
   </div>
 </section>
 <section class="cta-final">
@@ -604,11 +824,11 @@ footer a{color:rgba(245,244,240,0.26);text-decoration:underline}
     <h2 class="cta-h2">Conozca el costo exacto<br/>de <em>su divorcio hoy</em></h2>
     <p class="cta-lead">Primera consulta gratuita. Presupuesto claro, por escrito y sin compromiso. Respondemos en minutos.</p>
     <div class="cta-actions">
-      <a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener" class="btn-cta">
+      <a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener noreferrer" class="btn-cta">
         <div class="btn-cta-text"><span class="btn-cta-label">💬 Consultar precio por WhatsApp</span><span class="btn-cta-sub">Sin cargo · Respuesta en minutos</span></div>
         <span>→</span>
       </a>
-      <a href="tel:1159360995" class="btn-tel">📞 Llamar: 11-5936-0995</a>
+      <a href="tel:+5491159360995" class="btn-tel">📞 Llamar: 11-5936-0995</a>
     </div>
     <div class="cta-trust">🔒 Confidencialidad absoluta · Secreto profesional garantizado</div>
   </div>
@@ -618,7 +838,7 @@ footer a{color:rgba(245,244,240,0.26);text-decoration:underline}
   <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/">divorcios.ar</a></p>
 </footer>
 
-<a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener" class="wa-float" aria-label="Consultar por WhatsApp">
+<a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Consultar por WhatsApp">
   <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
@@ -655,6 +875,47 @@ const nav = document.getElementById("nav");
 window.addEventListener("scroll", () => {
   nav.style.padding = window.scrollY > 60 ? ".7rem 1.5rem" : "1rem 3rem";
 }, { passive: true });
+document.querySelectorAll('[data-card-pricing]').forEach(function(card) {
+  var btns = card.querySelectorAll('[data-plan-btn]');
+  var views = card.querySelectorAll('[data-view]');
+  var links = card.querySelectorAll('a[data-wa-contado]');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var plan = btn.getAttribute('data-plan-btn');
+      btns.forEach(function(b) {
+        var active = b.getAttribute('data-plan-btn') === plan;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      views.forEach(function(v) {
+        v.classList.toggle('is-hidden', v.getAttribute('data-view') !== plan);
+      });
+      links.forEach(function(a) {
+        var url = a.getAttribute(plan === 'cuotas' ? 'data-wa-cuotas' : 'data-wa-contado');
+        if (url) a.setAttribute('href', url);
+      });
+    });
+  });
+});
+document.querySelectorAll('[data-roadmap]').forEach(function(rm) {
+  var btns = rm.querySelectorAll('[data-rm-btn]');
+  var panels = rm.querySelectorAll('[data-rm-panel]');
+  var bar = rm.querySelector('[data-rm-bar]');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var step = btn.getAttribute('data-rm-btn');
+      btns.forEach(function(b) {
+        var active = b.getAttribute('data-rm-btn') === step;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach(function(p) {
+        p.classList.toggle('is-hidden', p.getAttribute('data-rm-panel') !== step);
+      });
+      if (bar) bar.style.width = (Number(step) * 25) + '%';
+    });
+  });
+});
 </script>
 </body>
 </html>

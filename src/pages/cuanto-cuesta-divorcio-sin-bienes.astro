@@ -1,4 +1,6 @@
 ---
+import TrackingHead from '../components/TrackingHead.astro';
+import { PRECIOS } from '../data/precios';
 // divorcios.ar — cuanto-cuesta-divorcio-sin-bienes.astro
 // Página AEO: respuesta directa a "¿cuánto cuesta un divorcio sin bienes?"
 // Intención: costo cuando no hay patrimonio que liquidar (tasa judicial mínima)
@@ -82,7 +84,7 @@ const description = "Sin bienes para liquidar, la tasa de justicia es de solo $4
           "name": "¿Cuánto cuesta un divorcio sin bienes para liquidar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cuando no hay bienes gananciales que dividir, el costo del divorcio se reduce a dos componentes: la tasa de justicia, que es fija en $4.700 (Art. 6 de la Ley 23.898, según fija la Corte Suprema de Justicia), y los honorarios profesionales del abogado. En Abogados AyG, el divorcio conjunto sin bienes cuesta $125.000 por mes en 12 cuotas (lista $150.000) o $999.000 de contado, incluyendo la gestión completa del trámite."
+            "text": "Cuando no hay bienes gananciales que dividir, el costo del divorcio se reduce a dos componentes: la tasa de justicia, que es fija en $4.700 (Art. 6 de la Ley 23.898, según fija la Corte Suprema de Justicia), y los honorarios profesionales del abogado. En Abogados AyG, el divorcio conjunto sin bienes cuesta $125.000 por mes en 12 cuotas (lista $150.000) o $949.000 de contado, incluyendo la gestión completa del trámite."
           }
         },
         {
@@ -114,7 +116,7 @@ const description = "Sin bienes para liquidar, la tasa de justicia es de solo $4
           "name": "¿Los honorarios del abogado también se reducen si no hay bienes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En Abogados AyG, los honorarios del divorcio conjunto son los mismos haya o no bienes que liquidar: $125.000 por mes en 12 cuotas o $999.000 de contado. Lo que sí varía es el tiempo de gestión: un divorcio sin bienes es más simple porque no requiere inventario, valuaciones ni negociación patrimonial, por lo que suele resolverse más rápido."
+            "text": "En Abogados AyG, los honorarios del divorcio conjunto son los mismos haya o no bienes que liquidar: $125.000 por mes en 12 cuotas o $949.000 de contado. Lo que sí varía es el tiempo de gestión: un divorcio sin bienes es más simple porque no requiere inventario, valuaciones ni negociación patrimonial, por lo que suele resolverse más rápido."
           }
         },
         {
@@ -172,26 +174,6 @@ const description = "Sin bienes para liquidar, la tasa de justicia es de solo $4
 @font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/outfit-latin-700-normal.woff2') format('woff2')}
 </style>
 
-<script is:inline>
-  function loadGTM() {
-    if (window.gtmLoaded) return;
-    window.gtmLoaded = true;
-    window.dataLayer = window.dataLayer || [];
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-KPJP7PBP');
-    window.gtag = function(){ window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', 'AW-17919248557');
-  }
-  window.addEventListener('cookies-accepted', loadGTM, { once: true });
-  // Si ya había aceptado en una visita anterior, el CookieBanner dispara
-  // 'cookies-accepted' inmediatamente al cargar. GTM ya no se autoejecuta
-  // por scroll/click/timeout sin consentimiento previo.
-</script>
-
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -218,10 +200,10 @@ nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-co
 .logo-d{font-family:var(--ff-serif);font-size:1.9rem;font-weight:300;color:var(--cream);letter-spacing:-.03em;line-height:1}
 .logo-ar{font-family:var(--ff-serif);font-size:1.9rem;font-weight:600;color:var(--gold);letter-spacing:-.03em;line-height:1}
 .nav-links{display:flex;gap:2.5rem;list-style:none}
-.nav-links a{color:rgba(245,244,240,0.72);text-decoration:none;font-size:.9rem;font-weight:500;letter-spacing:.04em;transition:color .2s;text-transform:uppercase}
+.nav-links a{color:rgba(245,244,240,0.90);text-decoration:none;font-size:.9rem;font-weight:500;letter-spacing:.04em;transition:color .2s;text-transform:uppercase}
 .nav-links a:hover{color:var(--cream)}
 .nav-right{display:flex;align-items:center;gap:1rem}
-.nav-tel{color:rgba(245,244,240,0.62);font-size:.86rem;text-decoration:none;font-weight:400;transition:color .2s}
+.nav-tel{color:rgba(245,244,240,0.84);font-size:.86rem;text-decoration:none;font-weight:400;transition:color .2s}
 .nav-tel:hover{color:var(--gold)}
 .nav-cta{background:var(--gold);color:var(--ink);padding:.6rem 1.5rem;border-radius:2px;font-weight:700;font-size:.86rem;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,transform .15s}
 .nav-cta:hover{background:var(--gold-light);transform:translateY(-1px)}
@@ -240,18 +222,18 @@ nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-co
 .nav-mobile-links a{color:rgba(245,244,240,0.82);text-decoration:none;font-size:1.05rem;font-weight:500;letter-spacing:.02em;font-family:var(--ff-serif);transition:color .2s}
 .nav-mobile-links a:hover{color:var(--gold)}
 .nav-mobile-actions{display:flex;flex-direction:column;gap:.75rem;padding-top:2rem;border-top:1px solid var(--border)}
-.nav-mobile-tel{color:rgba(245,244,240,0.62);text-decoration:none;font-size:.9rem;text-align:center;padding:.7rem;border:1px solid var(--border);border-radius:2px}
+.nav-mobile-tel{color:rgba(245,244,240,0.84);text-decoration:none;font-size:.9rem;text-align:center;padding:.7rem;border:1px solid var(--border);border-radius:2px}
 .nav-mobile-cta{background:var(--gold);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;text-align:center;padding:.85rem;border-radius:2px;letter-spacing:.02em}
 .nav-mobile-overlay{position:fixed;inset:0;background:rgba(10,11,17,0.6);z-index:240;opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
 .nav-mobile-overlay.open{opacity:1;pointer-events:auto}
 
 /* BREADCRUMB */
 .breadcrumb{padding:.75rem 3rem;background:var(--ink-2);border-bottom:1px solid var(--border);position:relative;z-index:2}
-.breadcrumb-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:rgba(245,244,240,0.58)}
-.breadcrumb a{color:rgba(245,244,240,0.58);text-decoration:none;transition:color .2s}
+.breadcrumb-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:rgba(245,244,240,0.84)}
+.breadcrumb a{color:rgba(245,244,240,0.84);text-decoration:none;transition:color .2s}
 .breadcrumb a:hover{color:var(--gold)}
 .breadcrumb-sep{opacity:.35}
-.breadcrumb-current{color:rgba(245,244,240,0.68)}
+.breadcrumb-current{color:rgba(245,244,240,0.90)}
 
 /* SCROLL REVEAL */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -271,7 +253,7 @@ nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-co
 .hero-h1 em{font-style:italic;color:var(--gold)}
 .hero-answer{font-size:1.1rem;font-weight:300;color:rgba(245,244,240,0.82);line-height:1.75;margin-bottom:2rem;animation:fadeUp .8s .2s var(--ease) both;max-width:560px}
 .hero-answer strong{color:var(--cream);font-weight:600}
-.hero-update{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;color:rgba(245,244,240,0.58);letter-spacing:.1em;text-transform:uppercase;animation:fadeUp .8s .3s var(--ease) both}
+.hero-update{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;color:rgba(245,244,240,0.84);letter-spacing:.1em;text-transform:uppercase;animation:fadeUp .8s .3s var(--ease) both}
 .hero-update::before{content:'';width:.5rem;height:.5rem;border-radius:50%;background:var(--gold);opacity:.6}
 
 /* TARJETA HERO */
@@ -281,17 +263,17 @@ nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-co
 .card-row{display:flex;justify-content:space-between;align-items:flex-start;padding:1rem 0;border-bottom:1px solid var(--border)}
 .card-row:last-of-type{border-bottom:none;padding-bottom:0}
 .card-label{font-family:var(--ff-serif);font-size:1rem;color:var(--cream);line-height:1.3}
-.card-label small{display:block;font-size:.72rem;color:rgba(245,244,240,0.58);font-family:var(--ff-sans);margin-top:.2rem;letter-spacing:.04em}
+.card-label small{display:block;font-size:.72rem;color:rgba(245,244,240,0.84);font-family:var(--ff-sans);margin-top:.2rem;letter-spacing:.04em}
 .card-val{text-align:right}
 .card-val-main{font-family:var(--ff-serif);font-size:1.4rem;color:var(--gold);line-height:1}
-.card-val-sub{font-size:.68rem;color:rgba(245,244,240,0.58);letter-spacing:.06em;text-transform:uppercase;margin-top:.15rem}
-.card-disclaimer{font-size:.72rem;color:rgba(245,244,240,0.54);margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);line-height:1.5}
+.card-val-sub{font-size:.68rem;color:rgba(245,244,240,0.84);letter-spacing:.06em;text-transform:uppercase;margin-top:.15rem}
+.card-disclaimer{font-size:.72rem;color:rgba(245,244,240,0.84);margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);line-height:1.5}
 .card-cta{display:block;text-align:center;margin-top:1.25rem;padding:.85rem 1.5rem;background:var(--gold);color:var(--ink);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background .2s,transform .15s;box-shadow:0 4px 20px rgba(184,150,90,0.18)}
 .card-cta:hover{background:var(--gold-light);transform:translateY(-1px)}
 
 /* CREDENTIALS */
 .credentials-band{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem 3rem;display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;background:var(--ink-2)}
-.cred-item{display:flex;align-items:center;gap:.6rem;color:rgba(245,244,240,0.52);font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.cred-item{display:flex;align-items:center;gap:.6rem;color:rgba(245,244,240,0.84);font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
 .cred-item strong{color:rgba(242,237,228,0.7)}
 .cred-sep{width:1px;height:1.5rem;background:var(--border)}
 
@@ -313,8 +295,8 @@ nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-co
 .desglose-nombre{font-family:var(--ff-serif);font-size:1.75rem;color:var(--cream);font-weight:300;line-height:1.1}
 .desglose-monto{display:flex;align-items:baseline;gap:.3rem;padding:.75rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .desglose-monto-num{font-family:var(--ff-serif);font-size:3rem;color:var(--gold);line-height:1;letter-spacing:-.04em}
-.desglose-monto-txt{font-size:.95rem;color:rgba(245,244,240,0.65)}
-.desglose-desc{font-size:.9rem;font-weight:300;color:rgba(245,244,240,0.62);line-height:1.6}
+.desglose-monto-txt{font-size:.95rem;color:rgba(245,244,240,0.84)}
+.desglose-desc{font-size:.9rem;font-weight:300;color:rgba(245,244,240,0.84);line-height:1.6}
 .desglose-features{list-style:none;display:flex;flex-direction:column;gap:.7rem;flex:1}
 .desglose-features li{font-size:.9rem;font-weight:300;color:rgba(245,244,240,0.76);display:flex;align-items:flex-start;gap:.6rem;line-height:1.4}
 .desglose-features li::before{content:'→';color:var(--gold);font-size:.8rem;margin-top:.1rem;flex-shrink:0}
@@ -329,7 +311,7 @@ nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-co
 .comp-row:hover{background:rgba(20,22,34,1)}
 .comp-row.header-row{background:var(--ink);font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
 .comp-concepto{font-size:.92rem;font-weight:400;color:rgba(245,244,240,0.78)}
-.comp-concepto small{display:block;font-size:.75rem;color:rgba(245,244,240,0.56);margin-top:.2rem}
+.comp-concepto small{display:block;font-size:.75rem;color:rgba(245,244,240,0.84);margin-top:.2rem}
 .comp-valor{font-family:var(--ff-serif);font-size:1.2rem;color:var(--cream);text-align:center}
 .comp-valor.gold{color:var(--gold)}
 
@@ -339,14 +321,14 @@ nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-co
 .bienes-left .section-kicker{margin-bottom:1.5rem}
 .bienes-title{font-family:var(--ff-serif);font-size:clamp(2rem,3vw,3rem);font-weight:300;line-height:1.05;letter-spacing:-.02em;color:var(--cream);margin-bottom:1.25rem}
 .bienes-title em{font-style:italic;color:var(--gold)}
-.bienes-body{font-size:.96rem;font-weight:300;color:rgba(245,244,240,0.72);line-height:1.75;margin-bottom:1.5rem}
-.bienes-alerta{padding:1.25rem 1.5rem;background:var(--gold-faint);border:1px solid var(--gold-border);border-left:3px solid var(--gold);border-radius:2px;font-size:.88rem;color:rgba(245,244,240,0.72);line-height:1.6}
+.bienes-body{font-size:.96rem;font-weight:300;color:rgba(245,244,240,0.90);line-height:1.75;margin-bottom:1.5rem}
+.bienes-alerta{padding:1.25rem 1.5rem;background:var(--gold-faint);border:1px solid var(--gold-border);border-left:3px solid var(--gold);border-radius:2px;font-size:.88rem;color:rgba(245,244,240,0.90);line-height:1.6}
 .bienes-alerta strong{color:var(--gold)}
 .bienes-right{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:2px;overflow:hidden}
 .bien-item{background:var(--ink-2);padding:1.5rem 1.75rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;transition:background .25s}
 .bien-item:hover{background:rgba(20,22,34,1)}
-.bien-label{font-size:.9rem;font-weight:400;color:rgba(245,244,240,0.72)}
-.bien-label small{display:block;font-size:.75rem;color:rgba(245,244,240,0.56);margin-top:.15rem}
+.bien-label{font-size:.9rem;font-weight:400;color:rgba(245,244,240,0.90)}
+.bien-label small{display:block;font-size:.75rem;color:rgba(245,244,240,0.84);margin-top:.15rem}
 .bien-tag{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .7rem;border-radius:2px;white-space:nowrap}
 .bien-tag.cuenta{background:rgba(248,113,113,0.12);color:rgba(248,113,113,0.9)}
 .bien-tag.nocuenta{background:rgba(74,222,128,0.12);color:rgba(74,222,128,0.9)}
@@ -363,7 +345,7 @@ nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-co
 .faq-item[open] .faq-q{color:var(--cream)}
 .faq-icon{color:var(--gold);font-size:1.25rem;font-weight:300;flex-shrink:0;transition:transform .3s var(--ease)}
 .faq-item[open] .faq-icon{transform:rotate(45deg)}
-.faq-a{padding:0 1.5rem 1.25rem;font-size:.9rem;font-weight:300;color:rgba(245,244,240,0.65);line-height:1.7}
+.faq-a{padding:0 1.5rem 1.25rem;font-size:.9rem;font-weight:300;color:rgba(245,244,240,0.84);line-height:1.7}
 
 /* CTA FINAL */
 .cta-final{padding:8rem 3rem;background:var(--ink-2);border-top:1px solid var(--border);text-align:center;position:relative;overflow:hidden}
@@ -371,7 +353,7 @@ nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-co
 .cta-inner{max-width:600px;margin:0 auto;position:relative;z-index:2}
 .cta-h2{font-family:var(--ff-serif);font-size:clamp(2.5rem,4vw,4rem);font-weight:300;line-height:1.05;letter-spacing:-.03em;color:var(--cream);margin-bottom:1rem}
 .cta-h2 em{font-style:italic;color:var(--gold)}
-.cta-lead{font-size:1rem;font-weight:300;color:rgba(245,244,240,0.65);line-height:1.7;margin-bottom:2.5rem}
+.cta-lead{font-size:1rem;font-weight:300;color:rgba(245,244,240,0.84);line-height:1.7;margin-bottom:2.5rem}
 .cta-actions{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.5rem}
 .btn-lead{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.75rem;background:var(--gold);color:var(--ink);border-radius:2px;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s;box-shadow:0 4px 24px rgba(184,150,90,0.2)}
 .btn-lead:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 32px rgba(184,150,90,0.3)}
@@ -382,22 +364,22 @@ nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-co
 .btn-lead:hover .btn-lead-arrow{transform:translateX(4px)}
 .btn-sec{color:rgba(245,244,240,0.82);padding:.85rem 2rem;border:1px solid rgba(242,237,228,0.12);border-radius:2px;font-size:.93rem;font-weight:500;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.75rem;transition:border-color .2s,color .2s}
 .btn-sec:hover{border-color:var(--gold-border);color:var(--cream)}
-.cta-guarantee{display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.78rem;color:rgba(245,244,240,0.55);letter-spacing:.06em;text-transform:uppercase}
+.cta-guarantee{display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.78rem;color:rgba(245,244,240,0.84);letter-spacing:.06em;text-transform:uppercase}
 
 /* FOOTER */
 footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3rem 2rem}
 .footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid var(--border)}
 .footer-logo{text-decoration:none;font-family:var(--ff-serif);font-size:1.5rem;color:var(--cream);letter-spacing:-.03em;display:block;margin-bottom:1rem}
 .footer-logo span{color:var(--gold)}
-.footer-tagline{font-size:.82rem;font-weight:300;color:rgba(245,244,240,0.58);line-height:1.6;margin-bottom:1rem}
-.footer-matricula-text{font-size:.72rem;letter-spacing:.05em;color:rgba(245,244,240,0.52);line-height:1.7}
+.footer-tagline{font-size:.82rem;font-weight:300;color:rgba(245,244,240,0.84);line-height:1.6;margin-bottom:1rem}
+.footer-matricula-text{font-size:.72rem;letter-spacing:.05em;color:rgba(245,244,240,0.84);line-height:1.7}
 .footer-col h3{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
-.footer-col ul a{font-size:.86rem;color:rgba(245,244,240,0.52);text-decoration:none;transition:color .2s}
+.footer-col ul a{font-size:.86rem;color:rgba(245,244,240,0.84);text-decoration:none;transition:color .2s}
 .footer-col ul a:hover{color:var(--cream)}
-.footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;font-size:.78rem;color:rgba(245,244,240,0.52)}
+.footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;font-size:.78rem;color:rgba(245,244,240,0.84)}
 .footer-legal{display:flex;gap:1.5rem}
-.footer-legal a{color:rgba(245,244,240,0.52);text-decoration:none;transition:color .2s}
+.footer-legal a{color:rgba(245,244,240,0.84);text-decoration:none;transition:color .2s}
 .footer-legal a:hover{color:rgba(245,244,240,0.6)}
 
 /* WA */
@@ -434,6 +416,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
   .footer-bottom{flex-direction:column;gap:.75rem;text-align:center}
 }
 </style>
+<TrackingHead />
 </head>
 <body>
 
@@ -452,7 +435,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
     <li><a href="/#equipo">El Estudio</a></li>
   </ul>
   <div class="nav-right">
-    <a href="tel:1159360995" class="nav-tel">11-5936-0995</a>
+    <a href="tel:+5491159360995" class="nav-tel">11-5936-0995</a>
     <a href="https://wa.me/5491159360995" class="nav-cta">Consultar</a>
     <button id="nav-burger" class="nav-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-mobile-panel">
       <span></span><span></span><span></span>
@@ -472,7 +455,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
     <li><a href="/blog" tabindex="-1">Blog Jurídico</a></li>
   </ul>
   <div class="nav-mobile-actions">
-    <a href="tel:1159360995" class="nav-mobile-tel" tabindex="-1">📞 11-5936-0995</a>
+    <a href="tel:+5491159360995" class="nav-mobile-tel" tabindex="-1">📞 11-5936-0995</a>
     <a href="https://wa.me/5491159360995" class="nav-mobile-cta" tabindex="-1">💬 Consultar por WhatsApp</a>
   </div>
 </div>
@@ -506,7 +489,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
       <h1 class="hero-h1">¿Cuánto cuesta un<br>divorcio sin <em>bienes</em>?</h1>
       <p class="hero-answer">
         Cuando no hay patrimonio que liquidar, la <strong>tasa de justicia es fija: $4.700</strong> (Art. 6, Ley 23.898, según fija la CSJN), en lugar de calcularse sobre un porcentaje de los bienes.<br><br>
-        A eso se suman los <strong>honorarios profesionales</strong>: en Abogados AyG, el divorcio conjunto sin bienes cuesta <strong>$125.000 por mes</strong> en 12 cuotas o <strong>$999.000 de contado</strong>.
+        A eso se suman los <strong>honorarios profesionales</strong>: en Abogados AyG, el divorcio conjunto sin bienes cuesta <strong>{PRECIOS.mutuoCuotas.formateado} por mes</strong> en 12 cuotas o <strong>{PRECIOS.mutuoContado.formateado} de contado</strong>.
       </p>
       <div class="hero-update">Actualizado junio 2026 · CABA exclusivamente</div>
     </div>
@@ -538,7 +521,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
           <small>Pago único</small>
         </div>
         <div class="card-val">
-          <div class="card-val-main">$999.000</div>
+          <div class="card-val-main">{PRECIOS.mutuoContado.formateado}</div>
           <div class="card-val-sub">total</div>
         </div>
       </div>
@@ -597,7 +580,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
         <p class="desglose-desc">Cubre la consulta inicial, la redacción del Convenio Regulador, la presentación ante el juzgado y el seguimiento activo del expediente hasta la sentencia e inscripción en el Registro Civil.</p>
         <ul class="desglose-features">
           <li>Precio de lista: $150.000 — con cuotas accesibles</li>
-          <li>Pago de contado: $999.000 (descuento por pago único)</li>
+          <li>Pago de contado: {PRECIOS.mutuoContado.formateado} (descuento por pago único)</li>
           <li>Sin cargos adicionales por trámites estándar</li>
           <li>Mismo precio sea conjunto o requiera más gestión</li>
         </ul>
@@ -728,7 +711,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
     <div class="faq-grid">
       <details class="faq-item reveal">
         <summary class="faq-q">¿Cuánto cuesta en total un divorcio sin bienes en CABA?<span class="faq-icon">+</span></summary>
-        <p class="faq-a">El costo total combina la tasa de justicia fija de $4.700 más los honorarios profesionales. En Abogados AyG, el divorcio conjunto sin bienes cuesta $125.000 por mes en 12 cuotas o $999.000 de contado, incluyendo la tasa de justicia gestionada por el estudio.</p>
+        <p class="faq-a">El costo total combina la tasa de justicia fija de $4.700 más los honorarios profesionales. En Abogados AyG, el divorcio conjunto sin bienes cuesta {PRECIOS.mutuoCuotas.formateado} por mes en 12 cuotas o {PRECIOS.mutuoContado.formateado} de contado, incluyendo la tasa de justicia gestionada por el estudio.</p>
       </details>
       <details class="faq-item reveal">
         <summary class="faq-q">¿Qué pasa si después del divorcio descubro que sí había bienes?<span class="faq-icon">+</span></summary>
@@ -740,11 +723,11 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
       </details>
       <details class="faq-item reveal">
         <summary class="faq-q">¿El divorcio unilateral sin bienes cuesta lo mismo que el conjunto?<span class="faq-icon">+</span></summary>
-        <p class="faq-a">No. El divorcio unilateral tiene honorarios más altos: $149.000 por mes en cuotas (lista $189.000) o $1.250.000 de contado, debido a la mayor gestión procesal que implica notificar al otro cónyuge y seguir el expediente sin su colaboración. La tasa de justicia sin bienes sigue siendo $4.700 en ambos casos.</p>
+        <p class="faq-a">No. El divorcio unilateral tiene honorarios más altos: {PRECIOS.unilateralCuotas.formateado} por mes en cuotas (lista $189.000) o {PRECIOS.unilateralContado.formateado} de contado, debido a la mayor gestión procesal que implica notificar al otro cónyuge y seguir el expediente sin su colaboración. La tasa de justicia sin bienes sigue siendo $4.700 en ambos casos.</p>
       </details>
       <details class="faq-item reveal">
         <summary class="faq-q">¿Hay descuentos si pago todo de una vez?<span class="faq-icon">+</span></summary>
-        <p class="faq-a">Sí. El pago de contado tiene un valor reducido frente a la suma total de las 12 cuotas: $999.000 de contado frente a $1.500.000 si se pagaran las 12 cuotas de $125.000 sin el descuento del plan. Consulte por WhatsApp para conocer la opción más conveniente para su situación.</p>
+        <p class="faq-a">Sí. El pago de contado tiene un valor reducido frente a la suma total de las 12 cuotas: {PRECIOS.mutuoContado.formateado} de contado frente a $1.500.000 si se pagaran las 12 cuotas de $125.000 sin el descuento del plan. Consulte por WhatsApp para conocer la opción más conveniente para su situación.</p>
       </details>
       <details class="faq-item reveal">
         <summary class="faq-q">¿Cómo confirmo si mi caso realmente no tiene bienes que liquidar?<span class="faq-icon">+</span></summary>
@@ -768,7 +751,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
         </div>
         <span class="btn-lead-arrow">→</span>
       </a>
-      <a href="tel:1159360995" class="btn-sec" style="width:100%;justify-content:center">
+      <a href="tel:+5491159360995" class="btn-sec" style="width:100%;justify-content:center">
         <span>📞</span>
         Llamar: 11-5936-0995
       </a>
@@ -813,7 +796,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
     <div class="footer-col">
       <h3>Contacto</h3>
       <ul>
-        <li><a href="tel:1159360995">11-5936-0995</a></li>
+        <li><a href="tel:+5491159360995">11-5936-0995</a></li>
         <li><a href="mailto:contacto@divorcios.ar">contacto@divorcios.ar</a></li>
         <li><a href="https://wa.me/5491159360995">WhatsApp</a></li>
       </ul>
@@ -840,7 +823,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
     <div style="width:2rem;height:2rem;border-radius:2px;background:var(--gold-faint);display:flex;align-items:center;justify-content:center;margin-bottom:1rem">
       <div style="width:.5rem;height:.5rem;border-radius:50%;background:var(--gold)"></div>
     </div>
-    <p style="font-size:.72rem;line-height:1.6;color:rgba(245,244,240,0.72);font-weight:300;margin-bottom:1.25rem">
+    <p style="font-size:.72rem;line-height:1.6;color:rgba(245,244,240,0.90);font-weight:300;margin-bottom:1.25rem">
       En <strong style="color:var(--cream);font-weight:600">divorcios.ar</strong> usamos cookies de análisis para mejorar su experiencia. Puede revisar nuestra
       <a href="/privacidad" style="color:var(--gold);text-decoration:underline">Política de Privacidad</a>.
     </p>
@@ -859,15 +842,12 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
   const consent = localStorage.getItem('cookie-consent-v2');
   function show() { banner.style.transform = 'translateY(0)'; banner.style.opacity = '1'; banner.style.pointerEvents = 'auto'; }
   function hide() { banner.style.transform = 'translateY(5rem)'; banner.style.opacity = '0'; banner.style.pointerEvents = 'none'; }
-  if (consent === 'accepted') {
-    window.dispatchEvent(new CustomEvent('cookies-accepted'));
-  } else if (consent !== 'rejected') {
+  if (!consent) {
     setTimeout(show, 1500);
   }
   acceptBtn.addEventListener('click', () => {
     localStorage.setItem('cookie-consent-v2', 'accepted');
     hide();
-    window.dispatchEvent(new CustomEvent('cookies-accepted'));
   });
   rejectBtn.addEventListener('click', () => {
     localStorage.setItem('cookie-consent-v2', 'rejected');

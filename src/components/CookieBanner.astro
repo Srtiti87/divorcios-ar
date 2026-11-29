@@ -1,7 +1,6 @@
 ---
 // src/components/CookieBanner.astro
-// Banner de consentimiento de cookies. Controla la carga real de GTM/Analytics:
-// loadGTM() solo se ejecuta si el usuario acepta, o si ya aceptó en una visita anterior.
+// Aviso informativo de cookies (no bloqueante para GTM/Analytics).
 ---
 <div id="cookie-banner" class="fixed bottom-24 md:bottom-10 left-6 right-6 md:left-10 md:right-auto md:max-w-[340px] z-[300] transform translate-y-20 opacity-0 transition-all duration-700 ease-out pointer-events-none">
     <div style="background:rgba(20,21,31,0.97);backdrop-filter:blur(20px)" class="border border-white/10 p-6 rounded-sm shadow-2xl">
@@ -10,7 +9,7 @@
             <div class="w-2 h-2 rounded-full" style="background:#b8965a"></div>
         </div>
 
-        <p class="text-[11px] leading-relaxed mb-5 font-light" style="color:rgba(245,244,240,0.72)">
+        <p class="text-[11px] leading-relaxed mb-5 font-light" style="color:rgba(245,244,240,0.90)">
             En <span class="font-semibold" style="color:#f5f4f0">divorcios.ar</span> usamos cookies de análisis para mejorar su experiencia. Puede revisar nuestra
             <a href="/privacidad" style="color:#b8965a;text-decoration:underline;text-decoration-color:rgba(184,150,90,0.4)">Política de Privacidad</a>.
         </p>
@@ -43,20 +42,13 @@
             banner.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
         }
 
-        if (consent === 'accepted') {
-            // Ya aceptó antes: cargar analytics directamente, sin mostrar el banner.
-            window.dispatchEvent(new CustomEvent('cookies-accepted'));
-        } else if (consent === 'rejected') {
-            // Ya rechazó antes: no mostrar banner, no cargar analytics.
-        } else {
-            // Sin decisión previa: mostrar banner y esperar.
+        if (!consent) {
             setTimeout(show, 1500);
         }
 
         acceptBtn.addEventListener('click', () => {
             localStorage.setItem('cookie-consent-v2', 'accepted');
             hide();
-            window.dispatchEvent(new CustomEvent('cookies-accepted'));
         });
 
         rejectBtn.addEventListener('click', () => {

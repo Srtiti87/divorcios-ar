@@ -1,5 +1,7 @@
 ---
 // divorcios-ar — index.astro (v2)
+import TrackingHead from '../components/TrackingHead.astro';
+import { PRECIOS } from '../data/precios';
 const title = "Divorcios.ar | Abogados Divorcios Express CABA";
 const description = "Más de 15 años defendiendo derechos. Honorarios transparentes, cuotas fijas y gestión completamente digital. Sin audiencias, sin ir a Tribunales.";
 ---
@@ -68,18 +70,44 @@ const description = "Más de 15 años defendiendo derechos. Honorarios transpare
         "itemListElement": [
           {
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Divorcio Conjunto",
-              "description": "Divorcio por presentación conjunta (mutuo acuerdo). Convenio Regulador e inscripción incluidos."
+            "name": "Divorcio Bilateral (Mutuo Acuerdo) — Efectivo / Un Pago",
+            "price": "949000",
+            "priceCurrency": "ARS",
+            "description": "Pago en efectivo o un pago: $949.000 (precio de lista $1.500.000). Convenio Regulador e inscripción incluidos."
+          },
+          {
+            "@type": "Offer",
+            "name": "Divorcio Bilateral (Mutuo Acuerdo) — 12 Cuotas sin interés",
+            "price": "125000",
+            "priceCurrency": "ARS",
+            "description": "12 cuotas sin interés con tarjeta de $125.000/mes. Total: $1.500.000. Convenio Regulador e inscripción incluidos.",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "125000",
+              "priceCurrency": "ARS",
+              "billingDuration": 12,
+              "unitText": "cuota mensual"
             }
           },
           {
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Divorcio Unilateral",
-              "description": "Divorcio sin necesidad de acuerdo del otro cónyuge. Patrocinio exclusivo e inscripción incluidos."
+            "name": "Divorcio Unilateral — Efectivo / Un Pago",
+            "price": "1249000",
+            "priceCurrency": "ARS",
+            "description": "Pago en efectivo o un pago: $1.249.000 (precio de lista $1.780.000). Patrocinio exclusivo e inscripción incluidos."
+          },
+          {
+            "@type": "Offer",
+            "name": "Divorcio Unilateral — 12 Cuotas sin interés",
+            "price": "149900",
+            "priceCurrency": "ARS",
+            "description": "12 cuotas sin interés con tarjeta de $149.900/mes. Total: $1.788.000. Patrocinio exclusivo e inscripción incluidos.",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "149900",
+              "priceCurrency": "ARS",
+              "billingDuration": 12,
+              "unitText": "cuota mensual"
             }
           }
         ]
@@ -253,26 +281,6 @@ const description = "Más de 15 años defendiendo derechos. Honorarios transpare
 @font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/outfit-latin-600-normal.woff2') format('woff2')}
 @font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/outfit-latin-700-normal.woff2') format('woff2')}
 </style>
-<!-- GTM lazy-load — mismo patrón que landings activas -->
-<script is:inline>
-  function loadGTM() {
-    if (window.gtmLoaded) return;
-    window.gtmLoaded = true;
-    window.dataLayer = window.dataLayer || [];
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-KPJP7PBP');
-    window.gtag = function(){ window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', 'AW-17919248557');
-  }
-  window.addEventListener('cookies-accepted', loadGTM, { once: true });
-  // Si ya había aceptado en una visita anterior, el CookieBanner dispara
-  // 'cookies-accepted' inmediatamente al cargar. GTM ya no se autoejecuta
-  // por scroll/click/timeout sin consentimiento previo.
-</script>
 <style>
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -286,7 +294,7 @@ const description = "Más de 15 años defendiendo derechos. Honorarios transpare
   --gold-light:#d4b07a;
   --gold-faint:rgba(184,150,90,0.08);
   --cream:     #f5f4f0;
-  --fog:       rgba(245,244,240,0.58);
+  --fog:       rgba(245,244,240,0.84);
   --fog-2:     rgba(245,244,240,0.10);
   --border:    rgba(245,244,240,0.13);
   --border-gold:rgba(184,150,90,0.25);
@@ -366,14 +374,14 @@ nav{
 .logo-dot{color:var(--gold)}
 .nav-links{display:flex;gap:2.5rem;list-style:none}
 .nav-links a{
-  color:rgba(245,244,240,0.72);text-decoration:none;
+  color:rgba(245,244,240,0.90);text-decoration:none;
   font-size:.9rem;font-weight:500;letter-spacing:.04em;
   transition:color .2s;text-transform:uppercase;
 }
 .nav-links a:hover{color:var(--cream)}
 .nav-right{display:flex;align-items:center;gap:1rem}
 .nav-tel{
-  color:rgba(245,244,240,0.62);font-size:.86rem;
+  color:rgba(245,244,240,0.84);font-size:.86rem;
   text-decoration:none;font-weight:400;
   transition:color .2s;
 }
@@ -393,7 +401,7 @@ nav{
 .nav-mobile-links a{color:rgba(245,244,240,0.82);text-decoration:none;font-size:1.05rem;font-weight:500;letter-spacing:.02em;font-family:var(--ff-serif);transition:color .2s}
 .nav-mobile-links a:hover{color:var(--gold)}
 .nav-mobile-actions{display:flex;flex-direction:column;gap:.75rem;padding-top:2rem;border-top:1px solid var(--border)}
-.nav-mobile-tel{color:rgba(245,244,240,0.62);text-decoration:none;font-size:.9rem;text-align:center;padding:.7rem;border:1px solid var(--border);border-radius:2px}
+.nav-mobile-tel{color:rgba(245,244,240,0.84);text-decoration:none;font-size:.9rem;text-align:center;padding:.7rem;border:1px solid var(--border);border-radius:2px}
 .nav-mobile-cta{background:var(--gold);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;text-align:center;padding:.85rem;border-radius:2px;letter-spacing:.02em}
 .nav-mobile-overlay{position:fixed;inset:0;background:rgba(10,11,17,0.6);z-index:240;opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
 .nav-mobile-overlay.open{opacity:1;pointer-events:auto}
@@ -462,7 +470,7 @@ nav{
 .hero-h1 .sub-word{
   font-size:.55em;letter-spacing:.1em;
   font-style:normal;font-weight:300;
-  color:rgba(245,244,240,0.68);
+  color:rgba(245,244,240,0.90);
   display:block;text-transform:uppercase;
   margin-top:.3rem;font-family:var(--ff-sans);
 }
@@ -543,7 +551,7 @@ nav{
   display:flex;align-items:center;justify-content:center;
   font-family:var(--ff-serif);font-size:.88rem;color:var(--gold);
 }
-.proof-text{font-size:.83rem;color:rgba(245,244,240,0.68)}
+.proof-text{font-size:.83rem;color:rgba(245,244,240,0.90)}
 .proof-text strong{color:var(--cream);font-weight:600}
 .proof-stars{color:var(--gold);font-size:.83rem;letter-spacing:.1em}
 
@@ -602,7 +610,7 @@ nav{
 }
 .hero-stat-big sup{font-size:1.5rem;vertical-align:super;color:var(--gold)}
 .hero-stat-label{
-  font-size:.83rem;color:rgba(245,244,240,0.68);
+  font-size:.83rem;color:rgba(245,244,240,0.90);
   margin-top:.25rem;margin-bottom:2rem;
   letter-spacing:.06em;text-transform:uppercase;
 }
@@ -617,7 +625,7 @@ nav{
   color:var(--gold);letter-spacing:-.02em;
 }
 .mini-stat-label{
-  font-size:.78rem;color:rgba(245,244,240,0.62);
+  font-size:.78rem;color:rgba(245,244,240,0.84);
   text-align:right;max-width:120px;line-height:1.3;
 }
 /* Ticker en vivo (urgencia) */
@@ -661,7 +669,7 @@ nav{
 }
 .cred-item{
   display:flex;align-items:center;gap:.6rem;
-  color:rgba(245,244,240,0.52);
+  color:rgba(245,244,240,0.84);
   font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
 }
 .cred-item strong{color:rgba(242,237,228,0.7)}
@@ -686,7 +694,7 @@ nav{
 .why-title em{font-style:italic;color:var(--gold)}
 .why-lead{
   font-size:1rem;font-weight:300;
-  color:rgba(245,244,240,0.72);line-height:1.75;
+  color:rgba(245,244,240,0.90);line-height:1.75;
   margin-bottom:2.5rem;
 }
 /* Tabla comparativa */
@@ -701,15 +709,15 @@ nav{
 }
 .compare-cell{
   padding:1rem .75rem;
-  font-size:.88rem;color:rgba(245,244,240,0.62);
+  font-size:.88rem;color:rgba(245,244,240,0.84);
 }
-.compare-cell:first-child{color:rgba(245,244,240,0.72);font-weight:500}
+.compare-cell:first-child{color:rgba(245,244,240,0.90);font-weight:500}
 .compare-cell.us{color:var(--cream);font-weight:600}
 .compare-cell.yes{color:#4ade80}
-.compare-cell.no{color:rgba(245,244,240,0.52);text-decoration:line-through}
+.compare-cell.no{color:rgba(245,244,240,0.84);text-decoration:line-through}
 .compare-cell.head{
   font-size:.72rem;font-weight:700;letter-spacing:.15em;
-  text-transform:uppercase;color:rgba(245,244,240,0.56);
+  text-transform:uppercase;color:rgba(245,244,240,0.84);
   padding:.75rem .75rem;
 }
 .compare-cell.head.us{color:var(--gold)}
@@ -746,7 +754,7 @@ nav{
 }
 .why-card p{
   font-size:.9rem;font-weight:300;
-  color:rgba(245,244,240,0.68);line-height:1.6;
+  color:rgba(245,244,240,0.90);line-height:1.6;
   padding-left:2.75rem;
 }
 
@@ -821,7 +829,7 @@ nav{
 }
 .servicio-card p{
   font-size:.88rem;font-weight:300;
-  color:rgba(245,244,240,0.62);line-height:1.65;
+  color:rgba(245,244,240,0.84);line-height:1.65;
   flex:1;
 }
 .servicio-link{
@@ -876,7 +884,7 @@ nav{
   margin-bottom:4rem;gap:2rem;
 }
 .anchor-text{
-  font-size:.9rem;color:rgba(245,244,240,0.52);
+  font-size:.9rem;color:rgba(245,244,240,0.84);
   max-width:320px;line-height:1.65;
 }
 /* Ancla de precio (Neuromarketing) */
@@ -893,21 +901,35 @@ nav{
   font-family:var(--ff-serif);font-size:2.5rem;
   color:var(--cream);line-height:1;letter-spacing:-.03em;
 }
-.anchor-badge em{font-style:normal;font-size:.83rem;color:rgba(245,244,240,0.62)}
+.anchor-badge em{font-style:normal;font-size:.83rem;color:rgba(245,244,240,0.84)}
 .precios-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;
-  background:var(--border);border:1px solid var(--border);
-  border-radius:2px;overflow:hidden;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;
+  max-width:920px;margin:0 auto;
 }
+@media(max-width:768px){.precios-grid{grid-template-columns:1fr}}
+.card-toggle-bar{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.3rem;background:var(--ink);border:1px solid var(--border-gold);border-radius:4px}
+.card-tab{padding:.55rem .5rem;border:none;border-radius:3px;background:transparent;color:rgba(245,244,240,0.85);font-family:var(--ff-sans);font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:all .22s var(--ease);text-align:center}
+.card-tab.is-active{background:linear-gradient(135deg,#b8965a,#d4b07a,#b8965a);color:var(--ink);box-shadow:0 3px 14px rgba(184,150,90,0.32)}
+.card-tab:not(.is-active).card-tab-hint{border:1px solid rgba(184,150,90,0.42);animation:hintPulse 2.8s ease-in-out infinite}
+.card-tab:not(.is-active):hover{color:var(--cream);background:rgba(184,150,90,0.12)}
+@keyframes hintPulse{0%,100%{box-shadow:0 0 0 0 rgba(184,150,90,0.28)}50%{box-shadow:0 0 0 5px rgba(184,150,90,0.06)}}
+.precio-tachado-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem;flex-wrap:wrap}
+.precio-tachado{font-size:.95rem;color:rgba(245,244,240,0.90);text-decoration:line-through;font-weight:500}
+.precio-ahorro-badge{background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.3);color:#86efac;font-size:.62rem;font-weight:700;padding:.2rem .5rem;border-radius:2px;letter-spacing:.08em;text-transform:uppercase}
+.precio-best-note{font-size:.74rem;color:var(--gold);font-weight:600;margin-top:.35rem}
+.is-hidden{display:none !important}
 .precio-card{
   background:var(--ink-2);
+  border:1px solid var(--border);
+  border-radius:4px;
   padding:3rem 2.5rem;
   display:flex;flex-direction:column;gap:1.5rem;
   position:relative;
 }
 .precio-card.featured{
-  background:linear-gradient(160deg,rgba(184,150,90,0.06) 0%,var(--ink-2) 50%);
-  border-top:2px solid var(--gold);
+  background:linear-gradient(160deg,rgba(184,150,90,0.09) 0%,var(--ink-2) 55%);
+  border:2px solid var(--gold);
+  box-shadow:0 12px 44px rgba(184,150,90,0.12);
 }
 .precio-featured-label{
   position:absolute;top:-1px;left:50%;transform:translateX(-50%);
@@ -937,7 +959,7 @@ nav{
   font-size:3.5rem;color:var(--cream);
   line-height:1;letter-spacing:-.04em;
 }
-.precio-period{font-size:.88rem;color:rgba(245,244,240,0.52)}
+.precio-period{font-size:.88rem;color:rgba(245,244,240,0.84)}
 .precio-consult{
   font-family:var(--ff-serif);
   font-size:1.6rem;color:var(--gold);
@@ -983,7 +1005,7 @@ nav{
 }
 .precio-disclaimer{
   text-align:center;margin-top:2rem;
-  font-size:.8rem;color:rgba(245,244,240,0.55);
+  font-size:.8rem;color:rgba(245,244,240,0.84);
 }
 
 /* ══════════════════════════════════════
@@ -1028,7 +1050,7 @@ nav{
   line-height:1.2;
 }
 .step p{
-  font-size:.83rem;color:rgba(245,244,240,0.62);
+  font-size:.83rem;color:rgba(245,244,240,0.84);
   font-weight:300;line-height:1.6;
 }
 
@@ -1080,7 +1102,7 @@ nav{
 .ab-matricula::before{content:'';width:1.5rem;height:1px;background:var(--gold)}
 .ab-bio{
   font-size:.96rem;font-weight:300;
-  color:rgba(245,244,240,0.72);line-height:1.75;
+  color:rgba(245,244,240,0.90);line-height:1.75;
   margin-bottom:2rem;max-width:340px;
 }
 .ab-tags{display:flex;flex-wrap:wrap;gap:.5rem}
@@ -1106,7 +1128,7 @@ nav{
   color:var(--cream);letter-spacing:-.02em;
 }
 .sello-label{
-  font-size:.75rem;color:rgba(245,244,240,0.52);
+  font-size:.75rem;color:rgba(245,244,240,0.84);
   letter-spacing:.1em;text-transform:uppercase;
 }
 
@@ -1164,7 +1186,7 @@ nav{
   color:var(--cream);
 }
 .testimonio-tipo{
-  font-size:.75rem;color:rgba(245,244,240,0.55);
+  font-size:.75rem;color:rgba(245,244,240,0.84);
   margin-top:.2rem;
 }
 .testimonio-badge{
@@ -1212,7 +1234,7 @@ nav{
 details[open] .faq-icon{transform:rotate(45deg);border-color:var(--gold)}
 .faq-a{
   font-size:.93rem;font-weight:300;
-  color:rgba(245,244,240,0.72);line-height:1.75;
+  color:rgba(245,244,240,0.90);line-height:1.75;
   padding-bottom:1.5rem;
 }
 
@@ -1245,7 +1267,7 @@ details[open] .faq-icon{transform:rotate(45deg);border-color:var(--gold)}
 .cta-h2 em{font-style:italic;color:var(--gold)}
 .cta-lead{
   font-size:1rem;font-weight:300;
-  color:rgba(245,244,240,0.68);line-height:1.7;
+  color:rgba(245,244,240,0.90);line-height:1.7;
   margin-bottom:3rem;
 }
 .cta-actions{
@@ -1254,7 +1276,7 @@ details[open] .faq-icon{transform:rotate(45deg);border-color:var(--gold)}
 }
 .cta-guarantee{
   display:flex;align-items:center;gap:.5rem;
-  font-size:.8rem;color:rgba(245,244,240,0.56);
+  font-size:.8rem;color:rgba(245,244,240,0.84);
   margin-top:1.5rem;
 }
 .cta-guarantee-icon{color:var(--gold)}
@@ -1279,7 +1301,7 @@ footer{
 .footer-logo span{color:var(--gold)}
 .footer-tagline{
   font-size:.88rem;font-weight:300;
-  color:rgba(245,244,240,0.56);
+  color:rgba(245,244,240,0.84);
   line-height:1.7;margin-top:.75rem;max-width:260px;
 }
 .footer-matricula-text{
@@ -1291,13 +1313,13 @@ footer{
 .footer-col h3{
   font-size:.7rem;font-weight:700;letter-spacing:.2em;
   text-transform:uppercase;
-  color:rgba(245,244,240,0.55);
+  color:rgba(245,244,240,0.84);
   margin-bottom:1.25rem;
 }
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
 .footer-col a{
   font-size:.9rem;font-weight:300;
-  color:rgba(245,244,240,0.62);text-decoration:none;
+  color:rgba(245,244,240,0.84);text-decoration:none;
   transition:color .2s;
 }
 .footer-col a:hover{color:var(--cream)}
@@ -1305,11 +1327,11 @@ footer{
   max-width:1200px;margin:0 auto;
   padding-top:2rem;border-top:1px solid var(--border);
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
-  font-size:.8rem;color:rgba(245,244,240,0.52);
+  font-size:.8rem;color:rgba(245,244,240,0.84);
 }
 .footer-legal{display:flex;gap:2rem}
-.footer-legal a{color:rgba(245,244,240,0.52);text-decoration:none;transition:color .2s}
-.footer-legal a:hover{color:rgba(245,244,240,0.72)}
+.footer-legal a{color:rgba(245,244,240,0.84);text-decoration:none;transition:color .2s}
+.footer-legal a:hover{color:rgba(245,244,240,0.90)}
 
 /* Estrellas hero card */
 .hero-stars{
@@ -1322,7 +1344,7 @@ footer{
   text-shadow:0 0 6px rgba(245,197,24,0.4);
 }
 .stars-label{
-  font-size:.7rem;color:rgba(245,244,240,0.52);
+  font-size:.7rem;color:rgba(245,244,240,0.84);
   letter-spacing:.06em;
 }
 
@@ -1338,7 +1360,7 @@ footer{
 }
 .inst-label{
   font-size:.65rem;font-weight:600;letter-spacing:.08em;
-  text-transform:uppercase;color:rgba(245,244,240,0.56);
+  text-transform:uppercase;color:rgba(245,244,240,0.84);
   white-space:nowrap;
 }
 .inst-img{
@@ -1381,12 +1403,12 @@ footer{
 }
 .act-text strong{color:var(--cream);font-weight:600}
 .act-close{
-  font-size:.78rem;color:rgba(245,244,240,0.52);
+  font-size:.78rem;color:rgba(245,244,240,0.84);
   cursor:pointer;flex-shrink:0;pointer-events:all;
   padding:.1rem .2rem;
   transition:color .2s;
 }
-.act-close:hover{color:rgba(245,244,240,0.72)}
+.act-close:hover{color:rgba(245,244,240,0.90)}
 
 /* Estructura precio con referencia tachada + promo */
 .precio-anchor-wrap{
@@ -1400,13 +1422,13 @@ footer{
 }
 .precio-anchor-ref-num{
   font-family:var(--ff-serif);
-  font-size:1.5rem;color:rgba(245,244,240,0.35);
+  font-size:1.5rem;color:rgba(245,244,240,0.90);
   letter-spacing:-.02em;line-height:1;
   text-decoration:line-through;
-  text-decoration-color:rgba(245,244,240,0.25);
+  text-decoration-color:rgba(245,244,240,0.90);
 }
 .precio-anchor-ref-label{
-  font-size:.78rem;color:rgba(245,244,240,0.52);
+  font-size:.78rem;color:rgba(245,244,240,0.84);
 }
 .precio-anchor-sep{
   display:flex;align-items:center;gap:.5rem;
@@ -1509,7 +1531,7 @@ footer{
 }
 .ab-photo-label{
   font-size:.52rem;font-weight:600;letter-spacing:.1em;
-  text-transform:uppercase;color:rgba(245,244,240,0.52);
+  text-transform:uppercase;color:rgba(245,244,240,0.84);
 }
 /* Foto real del abogado — sangra hasta los bordes */
 .ab-photo-wrap{
@@ -1665,6 +1687,7 @@ footer{
 }
 
 </style>
+<TrackingHead />
 </head>
 <body>
 
@@ -1687,7 +1710,7 @@ footer{
     <li><a href="/blog">Blog</a></li>
   </ul>
   <div class="nav-right">
-    <a href="tel:1159360995" class="nav-tel">📞 11-5936-0995</a>
+    <a href="tel:+5491159360995" class="nav-tel">📞 11-5936-0995</a>
     <a href="https://wa.me/5491159360995" class="nav-cta">Consultar ahora →</a>
     <button id="nav-burger" class="nav-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-mobile-panel">
       <span></span><span></span><span></span>
@@ -1707,7 +1730,7 @@ footer{
     <li><a href="/requisitos-divorcio-caba" tabindex="-1">Requisitos en CABA</a></li>
   </ul>
   <div class="nav-mobile-actions">
-    <a href="tel:1159360995" class="nav-mobile-tel" tabindex="-1">📞 11-5936-0995</a>
+    <a href="tel:+5491159360995" class="nav-mobile-tel" tabindex="-1">📞 11-5936-0995</a>
     <a href="https://wa.me/5491159360995" class="nav-mobile-cta" tabindex="-1">💬 Consultar por WhatsApp</a>
   </div>
 </div>
@@ -1966,96 +1989,123 @@ footer{
     <div class="precios-top">
       <div>
         <div class="section-kicker">Transparencia total</div>
-        <h2 class="section-title-lg">Honorarios <em>Mensuales</em></h2>
-        <p class="anchor-text">Cuotas fijas en pesos. Sabés cuánto pagás antes de empezar. Sin sorpresas ni cargos ocultos.</p>
+        <h2 class="section-title-lg">Honorarios <em>Claros</em></h2>
+        <p class="anchor-text">Precio fijo por escrito. Elegí abonar en efectivo / un pago con descuento o en 12 cuotas sin interés con tarjeta.</p>
       </div>
       <div class="anchor-badge">
-        <p>Desde solo</p>
-        <span>$125<em>.000/mes</em></span>
+        <p>Efectivo desde</p>
+        <span>$949<em>.000</em></span>
       </div>
     </div>
+
     <div class="precios-grid">
 
-      <div class="precio-card reveal">
-        <p class="precio-tipo">Plan Cuotas Fijas</p>
-        <p class="precio-nombre">Divorcio Conjunto</p>
-        <div class="precio-anchor-wrap">
-          <!-- Paso 1: precio de referencia, tono apagado -->
-          <div class="precio-anchor-ref">
-            <span class="precio-anchor-ref-num">$150.000</span>
-            <span class="precio-anchor-ref-label">/ honorario estándar</span>
+      <!-- Tarjeta 1: Bilateral / Mutuo Acuerdo (RECOMENDADO) -->
+      <div class="precio-card featured reveal" data-card-pricing>
+        <div class="precio-featured-label">★ OPCIÓN RECOMENDADA</div>
+        <p class="precio-tipo">Ambos de acuerdo</p>
+        <p class="precio-nombre">Divorcio Bilateral (Mutuo Acuerdo)</p>
+
+        <div class="card-toggle-bar" role="tablist" aria-label="Forma de pago Bilateral">
+          <button type="button" role="tab" aria-selected="true" data-plan-btn="contado" class="card-tab is-active">★ Efectivo / 1 pago</button>
+          <button type="button" role="tab" aria-selected="false" data-plan-btn="cuotas" class="card-tab card-tab-hint">💳 12 Cuotas s/int →</button>
+        </div>
+
+        <div class="precio-anchor-wrap" data-view="contado">
+          <div class="precio-tachado-row">
+            <span class="precio-tachado">{PRECIOS.mutuoContado.tachado}</span>
+            <span class="precio-ahorro-badge">Ahorrás {PRECIOS.mutuoContado.ahorro}</span>
           </div>
-          <!-- Separador contextual -->
+          <div class="precio-real">
+            <span class="precio-cur">$</span>
+            <span class="precio-num">949.000</span>
+            <span class="precio-period">efectivo / 1 pago</span>
+          </div>
+          <p class="precio-best-note">★ Mejor precio garantizado por escrito</p>
+        </div>
+
+        <div class="precio-anchor-wrap is-hidden" data-view="cuotas">
           <div class="precio-anchor-sep">
-            <span>Iniciando esta semana</span>
+            <span>12 cuotas s/interés c/tarjeta</span>
           </div>
-          <!-- Paso 2: precio real, gold -->
           <div class="precio-real">
             <span class="precio-cur">$</span>
             <span class="precio-num">125.000</span>
             <span class="precio-period">/ mes</span>
           </div>
-          <p class="precio-real-note">↓ $25.000 de ahorro</p>
+          <p class="precio-real-note">Precio final financiado: {PRECIOS.mutuoCuotas.total12Cuotas}</p>
         </div>
+
         <ul class="precio-features">
-          <li>Plan de pago mensual en pesos</li>
+          <li>Un estudio para ambos cónyuges</li>
           <li>Sin audiencias, sin ir al juzgado</li>
           <li>Inscripción incluida</li>
           <li>Convenio Regulador incluido</li>
           <li>Consulte valor división de bienes</li>
         </ul>
-        <a href="https://wa.me/5491159360995" class="precio-btn">Consultar →</a>
+        <a
+          href="https://wa.me/5491159360995?text=Hola%2C%20quiero%20consultar%20por%20el%20Divorcio%20Bilateral%20(Mutuo%20Acuerdo)%20en%20efectivo%20%2F%20un%20pago%20(%24949.000)."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-contado="https://wa.me/5491159360995?text=Hola%2C%20quiero%20consultar%20por%20el%20Divorcio%20Bilateral%20(Mutuo%20Acuerdo)%20en%20efectivo%20%2F%20un%20pago%20(%24949.000)."
+          data-wa-cuotas="https://wa.me/5491159360995?text=Hola%2C%20quiero%20consultar%20por%20el%20Divorcio%20Bilateral%20(Mutuo%20Acuerdo)%20en%2012%20cuotas%20sin%20inter%C3%A9s%20de%20%24125.000%2Fmes."
+          class="precio-btn"
+        >Consultar Bilateral →</a>
       </div>
 
-      <div class="precio-card featured reveal reveal-delay-1">
-        <div class="precio-featured-label">🏆 Mejor precio</div>
-        <p class="precio-tipo">Efectivo o 2 cuotas</p>
-        <p class="precio-nombre">Pago de Contado</p>
-        <div class="precio-amount" style="border:none;padding:.5rem 0">
-          <span class="precio-consult">Consultar precio</span>
-        </div>
-        <ul class="precio-features">
-          <li>Bonificación especial contado</li>
-          <li>Inicio online inmediato</li>
-          <li>Trámite urgente con prioridad</li>
-          <li>Máximo ahorro posible</li>
-          <li>Sujeto a la complejidad del caso</li>
-        </ul>
-        <a href="https://wa.me/5491159360995" class="precio-btn">Consultar descuento →</a>
-      </div>
-
-      <div class="precio-card reveal reveal-delay-2">
-        <p class="precio-tipo">Plan Cuotas Fijas</p>
+      <!-- Tarjeta 2: Divorcio Unilateral -->
+      <div class="precio-card reveal reveal-delay-1" data-card-pricing>
+        <p class="precio-tipo">Sin acuerdo del otro</p>
         <p class="precio-nombre">Divorcio Unilateral</p>
-        <div class="precio-anchor-wrap">
-          <!-- Paso 1: precio de referencia, tono apagado -->
-          <div class="precio-anchor-ref">
-            <span class="precio-anchor-ref-num">$189.000</span>
-            <span class="precio-anchor-ref-label">/ honorario estándar</span>
+
+        <div class="card-toggle-bar" role="tablist" aria-label="Forma de pago Unilateral">
+          <button type="button" role="tab" aria-selected="true" data-plan-btn="contado" class="card-tab is-active">★ Efectivo / 1 pago</button>
+          <button type="button" role="tab" aria-selected="false" data-plan-btn="cuotas" class="card-tab card-tab-hint">💳 12 Cuotas s/int →</button>
+        </div>
+
+        <div class="precio-anchor-wrap" data-view="contado">
+          <div class="precio-tachado-row">
+            <span class="precio-tachado">{PRECIOS.unilateralContado.tachado}</span>
+            <span class="precio-ahorro-badge">Ahorrás {PRECIOS.unilateralContado.ahorro}</span>
           </div>
-          <!-- Separador contextual -->
-          <div class="precio-anchor-sep">
-            <span>Iniciando esta semana</span>
-          </div>
-          <!-- Paso 2: precio real, gold -->
           <div class="precio-real">
             <span class="precio-cur">$</span>
-            <span class="precio-num">149.000</span>
+            <span class="precio-num">1.249.000</span>
+            <span class="precio-period">efectivo / 1 pago</span>
+          </div>
+          <p class="precio-best-note">★ Mejor precio garantizado por escrito</p>
+        </div>
+
+        <div class="precio-anchor-wrap is-hidden" data-view="cuotas">
+          <div class="precio-anchor-sep">
+            <span>12 cuotas s/interés c/tarjeta</span>
+          </div>
+          <div class="precio-real">
+            <span class="precio-cur">$</span>
+            <span class="precio-num">149.900</span>
             <span class="precio-period">/ mes</span>
           </div>
-          <p class="precio-real-note">↓ $40.000 de ahorro</p>
+          <p class="precio-real-note">Precio final financiado: {PRECIOS.unilateralCuotas.total12Cuotas}</p>
         </div>
+
         <ul class="precio-features">
-          <li>Plan de pago mensual en pesos</li>
           <li>Patrocinio exclusivo</li>
-          <li>Sentencia e inscripción</li>
           <li>No se requiere acuerdo del otro cónyuge</li>
+          <li>Notificación judicial incluida</li>
+          <li>Sentencia e inscripción incluidas</li>
         </ul>
-        <a href="https://wa.me/5491159360995" class="precio-btn">Consultar →</a>
+        <a
+          href="https://wa.me/5491159360995?text=Hola%2C%20quiero%20consultar%20por%20el%20Divorcio%20Unilateral%20en%20efectivo%20%2F%20un%20pago%20(%241.249.000)."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-contado="https://wa.me/5491159360995?text=Hola%2C%20quiero%20consultar%20por%20el%20Divorcio%20Unilateral%20en%20efectivo%20%2F%20un%20pago%20(%241.249.000)."
+          data-wa-cuotas="https://wa.me/5491159360995?text=Hola%2C%20quiero%20consultar%20por%20el%20Divorcio%20Unilateral%20en%2012%20cuotas%20sin%20inter%C3%A9s%20de%20%24149.900%2Fmes."
+          class="precio-btn"
+        >Consultar Unilateral →</a>
       </div>
 
     </div>
-    <p class="precio-disclaimer">* Tasa de justicia no incluida. Valores orientativos sujetos a actualización según complejidad del caso.</p>
+    <p class="precio-disclaimer">* Tasa de justicia no incluida en honorarios.</p>
   </div>
 </section>
 
@@ -2143,7 +2193,7 @@ footer{
   <div class="equipo-inner">
     <div class="section-kicker">El estudio</div>
     <h2 class="section-title-lg" style="margin-bottom:.5rem">Abogados <em>matriculados</em><br>en CPACF</h2>
-    <p style="font-size:.98rem;font-weight:300;color:rgba(245,244,240,0.62);margin-top:.5rem;margin-bottom:0">Profesionales egresados de la Universidad de Buenos Aires. Atención directa sin intermediarios.</p>
+    <p style="font-size:.98rem;font-weight:300;color:rgba(245,244,240,0.84);margin-top:.5rem;margin-bottom:0">Profesionales egresados de la Universidad de Buenos Aires. Atención directa sin intermediarios.</p>
     <div class="equipo-grid">
       <div class="abogado-card reveal">
         <div class="ab-photo-wrap">
@@ -2220,7 +2270,7 @@ footer{
     <div class="faq-sticky">
       <div class="section-kicker">FAQ</div>
       <h2 class="why-title">Dudas<br><em>frecuentes</em></h2>
-      <p style="font-size:.93rem;color:rgba(245,244,240,0.52);font-weight:300;line-height:1.7;margin-top:1rem;margin-bottom:2rem">
+      <p style="font-size:.93rem;color:rgba(245,244,240,0.84);font-weight:300;line-height:1.7;margin-top:1rem;margin-bottom:2rem">
         ¿Tiene alguna otra pregunta? Consúltenos sin cargo por WhatsApp.
       </p>
       <a href="https://wa.me/5491159360995" class="btn-lead" style="max-width:280px">
@@ -2285,7 +2335,7 @@ footer{
       <div class="download-strip-text">
         <p>📋 Descarga gratuita</p>
         <h3>Guía práctica: Todo lo que necesitás saber para divorciarte en CABA</h3>
-        <p style="font-size:.86rem;color:rgba(245,244,240,0.62);font-weight:300;letter-spacing:0;text-transform:none;margin-top:.5rem">Requisitos, tiempos, costos y consejos de nuestros abogados. Sin cargo, sin registro.</p>
+        <p style="font-size:.86rem;color:rgba(245,244,240,0.84);font-weight:300;letter-spacing:0;text-transform:none;margin-top:.5rem">Requisitos, tiempos, costos y consejos de nuestros abogados. Sin cargo, sin registro.</p>
       </div>
       <a href="/guia-divorcio-caba.pdf" class="btn-download" download>
         <span class="btn-download-icon">⬇</span>
@@ -2352,7 +2402,7 @@ footer{
         </div>
         <span class="btn-lead-arrow">→</span>
       </a>
-      <a href="tel:1159360995" class="btn-sec" style="width:100%;justify-content:center">
+      <a href="tel:+5491159360995" class="btn-sec" style="width:100%;justify-content:center">
         <span class="btn-sec-icon">📞</span>
         Llamar: 11-5936-0995
       </a>
@@ -2401,9 +2451,9 @@ footer{
     <div class="footer-col">
       <h3>Contacto</h3>
       <ul>
-        <li><a href="tel:1159360995">11-5936-0995</a></li>
-        <li><a href="tel:1141689773">11-4168-9773</a></li>
-        <li><a href="/cdn-cgi/l/email-protection#34575b5a405557405b74505d425b46575d5b471a5546"><span class="__cf_email__" data-cfemail="26454948524745524966424f504954454f4955084754">[email&#160;protected]</span></a></li>
+        <li><a href="tel:+5491159360995">11-5936-0995</a></li>
+        <li><a href="tel:+5491141689773">11-4168-9773</a></li>
+        <li><a href="mailto:contacto@divorcios.ar">contacto@divorcios.ar</a></li>
         <li><a href="https://wa.me/5491159360995">WhatsApp</a></li>
       </ul>
     </div>
@@ -2437,7 +2487,7 @@ footer{
     <div style="width:2rem;height:2rem;border-radius:2px;background:var(--gold-faint);display:flex;align-items:center;justify-content:center;margin-bottom:1rem">
       <div style="width:.5rem;height:.5rem;border-radius:50%;background:var(--gold)"></div>
     </div>
-    <p style="font-size:.72rem;line-height:1.6;color:rgba(245,244,240,0.72);font-weight:300;margin-bottom:1.25rem">
+    <p style="font-size:.72rem;line-height:1.6;color:rgba(245,244,240,0.90);font-weight:300;margin-bottom:1.25rem">
       En <strong style="color:var(--cream);font-weight:600">divorcios.ar</strong> usamos cookies de análisis para mejorar su experiencia. Puede revisar nuestra
       <a href="/privacidad" style="color:var(--gold);text-decoration:underline">Política de Privacidad</a>.
     </p>
@@ -2456,15 +2506,12 @@ footer{
   const consent = localStorage.getItem('cookie-consent-v2');
   function show() { banner.style.transform = 'translateY(0)'; banner.style.opacity = '1'; banner.style.pointerEvents = 'auto'; }
   function hide() { banner.style.transform = 'translateY(5rem)'; banner.style.opacity = '0'; banner.style.pointerEvents = 'none'; }
-  if (consent === 'accepted') {
-    window.dispatchEvent(new CustomEvent('cookies-accepted'));
-  } else if (consent !== 'rejected') {
+  if (!consent) {
     setTimeout(show, 1500);
   }
   acceptBtn.addEventListener('click', () => {
     localStorage.setItem('cookie-consent-v2', 'accepted');
     hide();
-    window.dispatchEvent(new CustomEvent('cookies-accepted'));
   });
   rejectBtn.addEventListener('click', () => {
     localStorage.setItem('cookie-consent-v2', 'rejected');
@@ -2566,6 +2613,30 @@ if (ticker) {
     }
   }, 8000);
 })();
+</script>
+<script is:inline>
+document.querySelectorAll('[data-card-pricing]').forEach(function(card) {
+  var btns = card.querySelectorAll('[data-plan-btn]');
+  var views = card.querySelectorAll('[data-view]');
+  var links = card.querySelectorAll('a[data-wa-contado]');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var plan = btn.getAttribute('data-plan-btn');
+      btns.forEach(function(b) {
+        var active = b.getAttribute('data-plan-btn') === plan;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      views.forEach(function(v) {
+        v.classList.toggle('is-hidden', v.getAttribute('data-view') !== plan);
+      });
+      links.forEach(function(a) {
+        var url = a.getAttribute(plan === 'cuotas' ? 'data-wa-cuotas' : 'data-wa-contado');
+        if (url) a.setAttribute('href', url);
+      });
+    });
+  });
+});
 </script>
 </body>
 </html>

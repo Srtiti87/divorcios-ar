@@ -4,6 +4,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsappFlotante from '../components/WhatsappFlotante.astro'; // <--- Importamos el botón
+import TrackingHead from '../components/TrackingHead.astro';
 ---
 
 <html lang="es">
@@ -17,6 +18,7 @@ import WhatsappFlotante from '../components/WhatsappFlotante.astro'; // <--- Imp
     <meta name="robots" content="noindex, follow" />
 
     <link rel="canonical" href="https://www.divorcios.ar/404" />
+<TrackingHead />
 </head>
 <body class="bg-ink flex flex-col min-h-screen overflow-x-hidden">
     
@@ -38,7 +40,7 @@ import WhatsappFlotante from '../components/WhatsappFlotante.astro'; // <--- Imp
             <h1 class="font-serif text-4xl md:text-5xl font-light text-cream mb-6 tracking-tight">
                 Parece que te has <em class="italic text-gold">perdido</em>
             </h1>
-            <p class="text-cream/60 mb-10 max-w-md mx-auto text-lg leading-relaxed font-light">
+            <p class="text-cream/85 mb-10 max-w-md mx-auto text-lg leading-relaxed font-light">
                 La página que buscas no existe. No te preocupes, puedes volver al inicio o contactarnos directamente.
             </p>
             

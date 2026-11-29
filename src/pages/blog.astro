@@ -26,10 +26,10 @@ const sortedPosts = posts.sort((a, b) => new Date(b.frontmatter.date).getTime() 
                 <a href={post.url} class="group bg-ink-2 border border-white/10 rounded-sm p-7 hover:border-gold/40 transition-all duration-300">
                     <div class="flex items-center justify-between mb-7">
                         <span class="bg-gold/10 text-gold text-[10px] font-bold px-3 py-1 rounded-sm uppercase tracking-wide">{post.frontmatter.category}</span>
-                        <span class="text-cream/35 text-[10px] font-medium uppercase tracking-wide">{post.frontmatter.date}</span>
+                        <span class="text-cream/75 text-[10px] font-medium uppercase tracking-wide">{post.frontmatter.date}</span>
                     </div>
                     <h2 class="font-serif text-2xl font-medium text-cream mb-3 group-hover:text-gold transition-colors leading-tight">{post.frontmatter.title}</h2>
-                    <p class="text-cream/55 text-sm leading-relaxed mb-7 font-light">{post.frontmatter.description}</p>
+                    <p class="text-cream/85 text-sm leading-relaxed mb-7 font-light">{post.frontmatter.description}</p>
                     <div class="flex items-center gap-2 text-cream/85 font-bold text-[10px] uppercase tracking-widest pt-5 border-t border-white/10">
                         Leer Guía <span class="text-gold group-hover:translate-x-1 transition-transform inline-block">→</span>
                     </div>
