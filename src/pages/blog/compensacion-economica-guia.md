@@ -6,8 +6,6 @@ date: "29 de Enero de 2026"
 category: "Patrimonio"
 ---
 
-# La Compensación Económica: Justicia ante el Desequilibrio Post-Divorcio
-
 En el derecho de familia actual, el divorcio no solo disuelve el vínculo afectivo, sino que busca evitar que la ruptura deje a uno de los cónyuges en una situación de desamparo financiero. La **compensación económica** es la herramienta legal diseñada para corregir el desequilibrio patrimonial que el divorcio puede producir.
 
 > A diferencia de la [Cuota Alimentaria para hijos](/blog/cuidado-personal-y-alimentos), que es una obligación de manutención, la compensación económica busca equilibrar el patrimonio tras años de postergación profesional por el cuidado del hogar.

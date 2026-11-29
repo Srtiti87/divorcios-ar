@@ -6,8 +6,6 @@ date: "29 de Enero de 2026"
 category: "Hijos"
 ---
 
-# Cuidado Personal y Alimentos: Priorizando el Bienestar de los Hijos
-
 En el marco de un **divorcio express** o una separación, la organización de la vida de los hijos menores es el punto más relevante de la Propuesta Reguladora. El derecho argentino actual ha evolucionado hacia figuras que fomentan la coparentalidad y la equidad económica.
 
 ## 1. El Cuidado Personal: ¿Compartido o Unilateral?

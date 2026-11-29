@@ -6,8 +6,6 @@ date: "29 de Enero de 2026"
 category: "Trámites"
 ---
 
-# Divorcio Express en Argentina: Guía Profesional 2026
-
 El **Divorcio Express**, técnicamente conocido como divorcio incausado, es el procedimiento legal que permite disolver el vínculo matrimonial sin necesidad de invocar una causa (como infidelidad o abandono) y sin que exista un tiempo mínimo de espera tras la celebración del matrimonio.
 
 En esta guía, analizamos los requisitos actuales para las jurisdicciones de **CABA** y **Provincia de Buenos Aires**, optimizando los pasos para una resolución ágil.

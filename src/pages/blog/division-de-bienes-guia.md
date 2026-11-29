@@ -6,8 +6,6 @@ date: "30 de Enero de 2026"
 category: "Patrimonio"
 ---
 
-# Liquidación de la Sociedad Conyugal: Cómo Proteger su Patrimonio
-
 La finalización de un matrimonio en Argentina conlleva una de las etapas más técnicas del derecho de familia: la **división de bienes**. Entender la diferencia entre lo que se reparte y lo que se conserva es fundamental para garantizar su seguridad financiera a futuro.
 
 ## 1. Bienes Propios vs. Bienes Gananciales
