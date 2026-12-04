@@ -146,12 +146,30 @@ const description = "Un divorcio express en CABA tarda entre 15 y 60 días. El u
       "dateModified": "2026-06-01",
       "inLanguage": "es-AR",
       "image": "https://www.divorcios.ar/img/og-image-divorcios.webp",
-      "author": {
-        "@type": "Person",
-        "name": "Héctor David Santibáñez",
-        "jobTitle": "Abogado — Derecho de Familia",
-        "hasCredential": "CPACF Tomo 124 Folio 535"
-      },
+      "author": [
+        {
+          "@type": ["Person", "Attorney"],
+          "name": "Dr. Héctor David Santibáñez",
+          "jobTitle": "Abogado — Derecho de Familia",
+          "hasCredential": "CPACF Tomo 124 Folio 535",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Colegio Público de la Abogacía de la Capital Federal (CPACF)",
+            "url": "https://www.cpacf.org.ar"
+          }
+        },
+        {
+          "@type": ["Person", "Attorney"],
+          "name": "Dra. Nadia Soledad Almendras González",
+          "jobTitle": "Abogada — Derecho de Familia",
+          "hasCredential": "CPACF Tomo 124 Folio 529",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Colegio Público de la Abogacía de la Capital Federal (CPACF)",
+            "url": "https://www.cpacf.org.ar"
+          }
+        }
+      ],
       "publisher": { "@id": "https://www.divorcios.ar/#legalservice" },
       "about": [
         { "@type": "Thing", "name": "Plazos divorcio Argentina" },

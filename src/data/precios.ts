@@ -5,7 +5,7 @@ export const PRECIOS = {
   mutuoCuotas: {
     valor: 125000,
     formateado: '$125.000',
-    conPeriodo: '$125.000/mes',
+    conPeriodo: '12 cuotas de $125.000',
     total12Cuotas: '$1.500.000',
     lista: '$150.000',
     ahorro: '$25.000',
@@ -19,7 +19,7 @@ export const PRECIOS = {
   unilateralCuotas: {
     valor: 149900,
     formateado: '$149.900',
-    conPeriodo: '$149.900/mes',
+    conPeriodo: '12 cuotas de $149.900',
     total12Cuotas: '$1.788.000',
     lista: '$189.000',
     ahorro: '$39.100',

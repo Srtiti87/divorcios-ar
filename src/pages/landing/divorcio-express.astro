@@ -14,11 +14,11 @@ const WA_UNI     = `${WA_BASE}?text=Hola%2C%20quiero%20iniciar%20un%20divorcio%2
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Divorcio Express CABA 2026 — Desde 15 Días, Sin Ir al Juzgado | Abogados AyG</title>
-<meta name="description" content="Divorcio Express en CABA 2026. Tiempo mínimo logrado: 15 días. Sin ir al juzgado. Desde $125.000/mes en 12 cuotas. Abogados matriculados CPACF. Primera consulta gratuita."/>
+<meta name="description" content="Divorcio Express en CABA 2026. Tiempo mínimo logrado: 15 días. Sin ir al juzgado. 12 cuotas de $125.000. Abogados matriculados CPACF. Primera consulta gratuita."/>
 <link rel="canonical" href="https://www.divorcios.ar/landing/divorcio-express"/>
 <meta name="robots" content="index, follow"/>
 <meta property="og:title" content="Divorcio Express CABA 2026 — Desde 15 Días, Sin Ir al Juzgado"/>
-<meta property="og:description" content="Divorcio Express en CABA desde $125.000/mes en 12 cuotas. Tiempo mínimo 15 días. Sin ir al juzgado."/>
+<meta property="og:description" content="Divorcio Express en CABA 12 cuotas de $125.000. Tiempo mínimo 15 días. Sin ir al juzgado."/>
 <meta property="og:type" content="website"/>
 <meta property="og:image" content="https://www.divorcios.ar/img/og-image-divorcios.webp"/>
 <meta property="og:locale" content="es_AR"/>
@@ -38,9 +38,9 @@ const WA_UNI     = `${WA_BASE}?text=Hola%2C%20quiero%20iniciar%20un%20divorcio%2
     "@type": "OfferCatalog",
     "name": "Divorcio Express CABA 2026",
     "itemListElement": [
-      {"@type":"Offer","name":"Divorcio Express Mutuo Acuerdo — 12 Cuotas","price":"125000","priceCurrency":"ARS","description":"12 cuotas sin interés con tarjeta de $125.000/mes. Total: $1.500.000. Tiempo mínimo logrado: 15 días.","priceSpecification":{"@type":"UnitPriceSpecification","price":"125000","priceCurrency":"ARS","billingDuration":12,"unitText":"cuota mensual"}},
+      {"@type":"Offer","name":"Divorcio Express Mutuo Acuerdo — 12 Cuotas","price":"125000","priceCurrency":"ARS","description":"12 cuotas sin interés con tarjeta de $125.000. Total: $1.500.000. Tiempo mínimo logrado: 15 días.","priceSpecification":{"@type":"UnitPriceSpecification","price":"125000","priceCurrency":"ARS","billingDuration":12,"unitText":"cuota mensual"}},
       {"@type":"Offer","name":"Divorcio Express Mutuo Acuerdo — Contado","price":"949000","priceCurrency":"ARS","description":"Pago en efectivo o un pago. Precio de contado: $949.000 (antes $1.500.000)."},
-      {"@type":"Offer","name":"Divorcio Unilateral — 12 Cuotas","price":"149900","priceCurrency":"ARS","description":"12 cuotas sin interés con tarjeta de $149.900/mes. Total: $1.788.000.","priceSpecification":{"@type":"UnitPriceSpecification","price":"149900","priceCurrency":"ARS","billingDuration":12,"unitText":"cuota mensual"}},
+      {"@type":"Offer","name":"Divorcio Unilateral — 12 Cuotas","price":"149900","priceCurrency":"ARS","description":"12 cuotas sin interés con tarjeta de $149.900. Total: $1.788.000.","priceSpecification":{"@type":"UnitPriceSpecification","price":"149900","priceCurrency":"ARS","billingDuration":12,"unitText":"cuota mensual"}},
       {"@type":"Offer","name":"Divorcio Unilateral — Contado","price":"1249000","priceCurrency":"ARS","description":"Pago en efectivo o un pago. Precio de contado: $1.249.000 (antes $1.780.000)."}
     ]
   }
@@ -65,6 +65,7 @@ a{color:inherit;text-decoration:none}
 body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");opacity:.4}
 .topbar{background:var(--gold);color:var(--ink);text-align:center;padding:.55rem 1.5rem;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:200}
 nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(20,21,31,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:padding .3s var(--ease)}
+nav.nav-scrolled{padding-top:.7rem;padding-bottom:.7rem}
 .nav-logo{font-family:var(--ff-serif);font-size:1.7rem;font-weight:300;color:var(--cream);letter-spacing:-.03em}
 .nav-logo span{color:var(--gold);font-weight:600}
 .nav-right{display:flex;align-items:center;gap:1rem}
@@ -459,12 +460,12 @@ footer a{color:rgba(245,244,240,0.90);text-decoration:underline}
           <p class="pc-best-note">★ Mejor precio garantizado por escrito</p>
         </div>
         <div class="pc-price-wrap is-hidden" data-view="cuotas">
-          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">125.000</span><span class="pc-period">/mes</span></div>
+          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">125.000</span><span class="pc-period">× 12 cuotas</span></div>
           <span class="pc-consultar-sub" style="text-transform:none;color:rgba(245,244,240,0.84)">12 cuotas s/interés c/tarjeta · Final {PRECIOS.mutuoCuotas.total12Cuotas}</span>
         </div>
         <ul class="pc-features">
           <li>Un estudio para ambos cónyuges</li>
-          <li>Resolución: 15 días a 6 meses</li>
+          <li>Resolución estimada: 15 a 60 días</li>
           <li>Sin ir al juzgado</li>
           <li>Convenio regulador incluido</li>
           <li>Inscripción de sentencia incluida</li>
@@ -497,7 +498,7 @@ footer a{color:rgba(245,244,240,0.90);text-decoration:underline}
           <p class="pc-best-note">★ Mejor precio garantizado por escrito</p>
         </div>
         <div class="pc-price-wrap is-hidden" data-view="cuotas">
-          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">149.900</span><span class="pc-period">/mes</span></div>
+          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">149.900</span><span class="pc-period">× 12 cuotas</span></div>
           <span class="pc-consultar-sub" style="text-transform:none;color:rgba(245,244,240,0.84)">12 cuotas s/interés c/tarjeta · Final {PRECIOS.unilateralCuotas.total12Cuotas}</span>
         </div>
         <ul class="pc-features">
@@ -536,9 +537,9 @@ footer a{color:rgba(245,244,240,0.90);text-decoration:underline}
   <div class="faq-inner">
     <div class="reveal"><div class="section-kicker">Preguntas frecuentes</div><h2 class="section-title">Todo sobre el<br/><em>divorcio express</em></h2></div>
     <div class="faq-list">
-      <details class="faq-item reveal"><summary class="faq-q">¿Cuánto tarda un divorcio express en CABA?<span class="faq-icon">+</span></summary><p class="faq-a">El tiempo mínimo logrado en casos de mutuo acuerdo es <strong>15 días</strong> desde la presentación hasta la sentencia. El promedio es 1 a 3 meses. El plazo depende de la agenda del juzgado y de que la documentación esté completa al inicio.</p></details>
+      <details class="faq-item reveal"><summary class="faq-q">¿Cuánto tarda un divorcio express en CABA?<span class="faq-icon">+</span></summary><p class="faq-a">El tiempo mínimo logrado en casos de mutuo acuerdo es <strong>15 días</strong> desde la presentación hasta la sentencia. El promedio es de 15 a 60 días. El plazo depende de la agenda del juzgado y de que la documentación esté completa al inicio.</p></details>
       <details class="faq-item reveal"><summary class="faq-q">¿Hay que ir al juzgado?<span class="faq-icon">+</span></summary><p class="faq-a">No. El trámite de divorcio en CABA es 100% digital. Solo es necesario firmar la documentación una vez, en nuestro estudio. En algunos casos coordinamos firma a distancia. No hay audiencias ni comparecencias en Tribunales.</p></details>
-      <details class="faq-item reveal"><summary class="faq-q">¿Cuánto cuesta el divorcio express?<span class="faq-icon">+</span></summary><p class="faq-a">El divorcio express por mutuo acuerdo parte desde <strong>{PRECIOS.mutuoCuotas.formateado} por mes</strong> en cuotas ({PRECIOS.mutuoContado.formateado} de contado). El unilateral desde <strong>{PRECIOS.unilateralCuotas.formateado} por mes</strong> ({PRECIOS.unilateralContado.formateado} de contado). Presupuesto exacto gratuito antes de comenzar.</p></details>
+      <details class="faq-item reveal"><summary class="faq-q">¿Cuánto cuesta el divorcio express?<span class="faq-icon">+</span></summary><p class="faq-a">El divorcio express por mutuo acuerdo parte desde <strong>12 cuotas de {PRECIOS.mutuoCuotas.formateado}</strong> ({PRECIOS.mutuoContado.formateado} de contado). El unilateral desde <strong>12 cuotas de {PRECIOS.unilateralCuotas.formateado}</strong> ({PRECIOS.unilateralContado.formateado} de contado). Presupuesto exacto gratuito antes de comenzar.</p></details>
       <details class="faq-item reveal"><summary class="faq-q">¿Qué documentos necesito?<span class="faq-icon">+</span></summary><p class="faq-a">DNI de ambos cónyuges y Partida de Matrimonio actualizada. Si hay hijos menores, sus partidas de nacimiento. No es necesario tener todo para consultar — orientamos sobre cómo conseguir lo que falta.</p></details>
       <details class="faq-item reveal"><summary class="faq-q">¿Funciona si el otro no quiere?<span class="faq-icon">+</span></summary><p class="faq-a">El divorcio unilateral permite iniciar el trámite <strong>sin el acuerdo del otro cónyuge</strong>. No necesita su firma ni su colaboración. El juzgado lo notifica y dicta sentencia de todos modos. El tiempo es algo mayor (6 a 12 meses) por las notificaciones.</p></details>
     </div>
@@ -620,13 +621,13 @@ document.getElementById("heroForm")?.addEventListener("submit", (e) => {
   if (typeof gtag === "function") gtag("event", "conversion", { send_to: "AW-17919248557/dFBWCKS2nvEbEK2RyOBC" });
   document.getElementById("heroForm").style.display = "none";
   document.getElementById("heroSuccess").classList.add("show");
-  setTimeout(() => { window.open("https://wa.me/5491159360995?text=" + encodeURIComponent(msg), "_blank"); }, 350);
+  window.open("https://wa.me/5491159360995?text=" + encodeURIComponent(msg), "_blank");
 });
 const reveals = document.querySelectorAll(".reveal");
 const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } }); }, { threshold: 0.08 });
 reveals.forEach(r => obs.observe(r));
 const nav = document.getElementById("nav");
-window.addEventListener("scroll", () => { nav.style.padding = window.scrollY > 60 ? ".7rem 1.5rem" : "1rem 3rem"; }, { passive: true });
+window.addEventListener("scroll", () => { nav.classList.toggle("nav-scrolled", window.scrollY > 60); }, { passive: true });
 document.querySelectorAll('[data-card-pricing]').forEach(function(card) {
   var btns = card.querySelectorAll('[data-plan-btn]');
   var views = card.querySelectorAll('[data-view]');

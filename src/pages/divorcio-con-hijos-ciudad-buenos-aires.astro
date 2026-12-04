@@ -20,7 +20,7 @@ const description = "El divorcio con hijos en CABA requiere un Plan de Parentali
 <meta property="og:url" content="https://www.divorcios.ar/divorcio-con-hijos-ciudad-buenos-aires"/>
 <meta property="og:title" content={title}/>
 <meta property="og:description" content={description}/>
-<meta property="og:image" content="https://www.divorcios.ar/og-image.jpg"/>
+<meta property="og:image" content="https://www.divorcios.ar/img/og-image-divorcios.webp"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:locale" content="es_AR"/>
@@ -29,7 +29,7 @@ const description = "El divorcio con hijos en CABA requiere un Plan de Parentali
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content={title}/>
 <meta name="twitter:description" content={description}/>
-<meta name="twitter:image" content="https://www.divorcios.ar/og-image.jpg"/>
+<meta name="twitter:image" content="https://www.divorcios.ar/img/og-image-divorcios.webp"/>
 
 <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@ const description = "El divorcio con hijos en CABA requiere un Plan de Parentali
       "name": "Divorcio con Hijos en Buenos Aires: Cómo Funciona en 2026",
       "description": "Guía completa sobre el proceso de divorcio cuando hay hijos menores en CABA: Plan de Parentalidad, cuidado personal, cuota alimentaria y régimen de comunicación.",
       "inLanguage": "es-AR",
-      "image": "https://www.divorcios.ar/og-image.jpg",
+      "image": "https://www.divorcios.ar/img/og-image-divorcios.webp",
       "datePublished": "2026-01-01",
       "dateModified": "2026-06-01",
       "isPartOf": { "@id": "https://www.divorcios.ar/#website" },
@@ -132,7 +132,7 @@ const description = "El divorcio con hijos en CABA requiere un Plan de Parentali
           "name": "¿Cuánto cuesta un divorcio con hijos en CABA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En Abogados AyG, el costo del divorcio conjunto con hijos es el mismo que sin hijos: $125.000 por mes en 12 cuotas (precio de lista $150.000) o $949.000 de contado. La redacción del Plan de Parentalidad y el Convenio Regulador están incluidos en los honorarios. La tasa de justicia es de $4.700 fijos cuando no hay bienes que liquidar (Art. 6, Ley 23.898, CSJN)."
+            "text": "En Abogados AyG, el costo del divorcio conjunto con hijos es el mismo que sin hijos: 12 cuotas de $125.000 (precio de lista $150.000) o $949.000 de contado. La redacción del Plan de Parentalidad y el Convenio Regulador están incluidos en los honorarios. La tasa de justicia es de $4.700 fijos cuando no hay bienes que liquidar (Art. 6, Ley 23.898, CSJN)."
           }
         }
       ]
@@ -146,13 +146,31 @@ const description = "El divorcio con hijos en CABA requiere un Plan de Parentali
       "datePublished": "2026-01-01",
       "dateModified": "2026-06-01",
       "inLanguage": "es-AR",
-      "image": "https://www.divorcios.ar/og-image.jpg",
-      "author": {
-        "@type": "Person",
-        "name": "Héctor David Santibáñez",
-        "jobTitle": "Abogado — Derecho de Familia",
-        "hasCredential": "CPACF Tomo 124 Folio 535"
-      },
+      "image": "https://www.divorcios.ar/img/og-image-divorcios.webp",
+      "author": [
+        {
+          "@type": ["Person", "Attorney"],
+          "name": "Dr. Héctor David Santibáñez",
+          "jobTitle": "Abogado — Derecho de Familia",
+          "hasCredential": "CPACF Tomo 124 Folio 535",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Colegio Público de la Abogacía de la Capital Federal (CPACF)",
+            "url": "https://www.cpacf.org.ar"
+          }
+        },
+        {
+          "@type": ["Person", "Attorney"],
+          "name": "Dra. Nadia Soledad Almendras González",
+          "jobTitle": "Abogada — Derecho de Familia",
+          "hasCredential": "CPACF Tomo 124 Folio 529",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Colegio Público de la Abogacía de la Capital Federal (CPACF)",
+            "url": "https://www.cpacf.org.ar"
+          }
+        }
+      ],
       "publisher": { "@id": "https://www.divorcios.ar/#legalservice" },
       "about": [
         { "@type": "Thing", "name": "Divorcio con hijos Argentina" },
@@ -703,7 +721,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
       </details>
       <details class="faq-item reveal">
         <summary class="faq-q">¿El Plan de Parentalidad tiene costo adicional?<span class="faq-icon">+</span></summary>
-        <p class="faq-a">No. En Abogados AyG, la redacción del Plan de Parentalidad y del Convenio Regulador están incluidos en los honorarios del divorcio. No cobramos adicional por tener hijos. El precio del divorcio conjunto es el mismo: {PRECIOS.mutuoCuotas.formateado} por mes en 12 cuotas o {PRECIOS.mutuoContado.formateado} de contado.</p>
+        <p class="faq-a">No. En Abogados AyG, la redacción del Plan de Parentalidad y del Convenio Regulador están incluidos en los honorarios del divorcio. No cobramos adicional por tener hijos. El precio del divorcio conjunto es el mismo: 12 cuotas de {PRECIOS.mutuoCuotas.formateado} o {PRECIOS.mutuoContado.formateado} de contado.</p>
       </details>
     </div>
   </div>
@@ -727,7 +745,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
         </div>
         <div class="precio-val">
           <div class="precio-num">$125.000</div>
-          <div class="precio-unit">por mes</div>
+          <div class="precio-unit">× 12 cuotas</div>
         </div>
       </div>
       <div class="precio-row">

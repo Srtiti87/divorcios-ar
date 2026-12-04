@@ -16,14 +16,14 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#16253a" />
 
-  <title>Divorcio Express y Mutuo Acuerdo CABA 2026 — Honorarios desde $125.000/mes | Abogados AyG</title>
-  <meta name="description" content="¿Cuánto cuestan los honorarios de un divorcio express o mutuo acuerdo en CABA? Desde $125.000/mes en cuotas sin interés o $949.000 de contado. Abogados matriculados CPACF. Primera consulta GRATUITA." />
+  <title>Divorcio Express y Mutuo Acuerdo CABA 2026 — Honorarios 12 cuotas de $125.000 | Abogados AyG</title>
+  <meta name="description" content="¿Cuánto cuestan los honorarios de un divorcio express o mutuo acuerdo en CABA? 12 cuotas de $125.000 en cuotas sin interés o $949.000 de contado. Abogados matriculados CPACF. Primera consulta GRATUITA." />
   <link rel="canonical" href="https://www.divorcios.ar/landing/divorcios" />
   <meta name="robots" content="index, follow" />
 
   <!-- OG -->
-  <meta property="og:title" content="Divorcio Express y Mutuo Acuerdo CABA 2026 | Honorarios desde $125.000/mes" />
-  <meta property="og:description" content="Honorarios de divorcio express y mutuo acuerdo en CABA desde $125.000/mes. Precio fijo por escrito, sin sorpresas. Abogados matriculados CPACF. Primera consulta gratuita." />
+  <meta property="og:title" content="Divorcio Express y Mutuo Acuerdo CABA 2026 | Honorarios 12 cuotas de $125.000" />
+  <meta property="og:description" content="Honorarios de divorcio express y mutuo acuerdo en CABA 12 cuotas de $125.000. Precio fijo por escrito, sin sorpresas. Abogados matriculados CPACF. Primera consulta gratuita." />
   <meta property="og:type" content="website" />
 
   <!-- Fonts -->
@@ -47,9 +47,9 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
       "name": "Servicios de Divorcio",
       "itemListElement": [
         { "@type": "Offer", "name": "Divorcio Express por Mutuo Acuerdo — Contado", "price": "949000", "priceCurrency": "ARS", "description": "Pago en efectivo o un pago: $949.000 (antes $1.500.000)" },
-        { "@type": "Offer", "name": "Divorcio Express por Mutuo Acuerdo — 12 Cuotas", "price": "125000", "priceCurrency": "ARS", "description": "12 cuotas sin interés con tarjeta de $125.000/mes. Total: $1.500.000" },
+        { "@type": "Offer", "name": "Divorcio Express por Mutuo Acuerdo — 12 Cuotas", "price": "125000", "priceCurrency": "ARS", "description": "12 cuotas sin interés con tarjeta de $125.000. Total: $1.500.000" },
         { "@type": "Offer", "name": "Divorcio Unilateral — Contado", "price": "1249000", "priceCurrency": "ARS", "description": "Pago en efectivo o un pago: $1.249.000 (antes $1.780.000)" },
-        { "@type": "Offer", "name": "Divorcio Unilateral — 12 Cuotas", "price": "149900", "priceCurrency": "ARS", "description": "12 cuotas sin interés con tarjeta de $149.900/mes. Total: $1.788.000" }
+        { "@type": "Offer", "name": "Divorcio Unilateral — 12 Cuotas", "price": "149900", "priceCurrency": "ARS", "description": "12 cuotas sin interés con tarjeta de $149.900. Total: $1.788.000" }
       ]
     }
   }
@@ -265,7 +265,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
     position: sticky; top: 80px;
   }
   .form-header { margin-bottom: 1.25rem; }
-  .form-header h3 {
+  .form-header h2 {
     font-family: var(--font-display);
     font-size: 1.4rem; font-weight: 700;
     margin-bottom: 0.3rem;
@@ -319,7 +319,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
     display: flex; align-items: center; justify-content: center;
     margin: 0 auto 1rem;
   }
-  .form-success h4 { color: var(--gold); font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .form-success .success-title { color: var(--gold); font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 0.5rem; }
   .form-success p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
 
   /* ===== SOCIAL PROOF dentro del hero ===== */
@@ -759,7 +759,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
       <!-- FORMULARIO — simplificado: teléfono + tipo -->
       <div class="mini-form-card">
         <div class="form-header">
-          <h3>Consulta <span class="gold">gratuita</span></h3>
+          <h2>Consulta <span class="gold">gratuita</span></h2>
           <p>Dejenos su contacto y le damos el precio exacto para su caso.</p>
           <div class="response-time">
             <div class="live-dot"></div>
@@ -789,7 +789,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
         </form>
         <div class="form-success" id="heroSuccess">
           <div class="success-icon">✓</div>
-          <h4>¡Abriendo WhatsApp!</h4>
+          <p class="success-title">¡Abriendo WhatsApp!</p>
           <p>Si no se abrió automáticamente, toque el botón:</p>
           <a href={WA_GENERAL} target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem">
             Ir a WhatsApp →
@@ -870,7 +870,7 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
             <li class="tipo-hi">Un estudio para ambos cónyuges</li>
             <li>Convenio regulador incluido</li>
             <li>Sin audiencias en el juzgado</li>
-            <li>Proceso: 15 días a 6 meses</li>
+            <li>Resolución estimada: 15 a 60 días</li>
           </ul>
           <a
             href="https://wa.me/5491159360995?text=Hola%2C%20somos%20dos%20y%20estamos%20de%20acuerdo.%20Quiero%20consultar%20el%20plan%20Bilateral%20en%20efectivo%20%2F%20un%20pago%20(%24949.000)."
@@ -1097,15 +1097,15 @@ const WA_BIENES = `${WA_BASE}?text=Hola%2C%20quiero%20divorciarme%20y%20tenemos%
     <div class="faq-list">
       <details class="faq-item">
         <summary>¿Cuánto cuesta un divorcio express en Buenos Aires en 2026? <span class="faq-chevron">+</span></summary>
-        <div class="faq-body">Un divorcio express por mutuo acuerdo en CABA parte desde <strong>{PRECIOS.mutuoCuotas.formateado} por mes</strong> en cuotas sin interés o <strong>{PRECIOS.mutuoContado.formateado}</strong> en efectivo / un pago. El unilateral parte desde <strong>{PRECIOS.unilateralCuotas.conPeriodo}</strong> o <strong>{PRECIOS.unilateralContado.formateado}</strong> en un pago. Los honorarios siempre quedan fijados por escrito antes de iniciar el trámite.</div>
+        <div class="faq-body">Un divorcio express por mutuo acuerdo en CABA parte desde <strong>12 cuotas de {PRECIOS.mutuoCuotas.formateado}</strong> sin interés o <strong>{PRECIOS.mutuoContado.formateado}</strong> en efectivo / un pago. El unilateral parte desde <strong>{PRECIOS.unilateralCuotas.conPeriodo}</strong> o <strong>{PRECIOS.unilateralContado.formateado}</strong> en un pago. Los honorarios siempre quedan fijados por escrito antes de iniciar el trámite.</div>
       </details>
       <details class="faq-item">
         <summary>¿Cuánto tarda un divorcio express? <span class="faq-chevron">+</span></summary>
-        <div class="faq-body">El tiempo mínimo logrado es de <strong>15 días</strong>, aunque el promedio es de 3 a 6 meses según el juzgado y la complejidad del convenio. Los factores que más influyen son la existencia de hijos menores, bienes, y la carga del juzgado asignado. No se requiere ningún plazo mínimo de casados para iniciar el trámite.</div>
+        <div class="faq-body">El tiempo mínimo logrado es de <strong>15 días</strong>, con un promedio de 15 a 60 días en mutuo acuerdo y de 3 a 6 meses en divorcio unilateral, según el juzgado y la complejidad del convenio. Los factores que más influyen son la existencia de hijos menores, bienes, y la carga del juzgado asignado. No se requiere ningún plazo mínimo de casados para iniciar el trámite.</div>
       </details>
       <details class="faq-item">
         <summary>¿Cuánto cuestan los honorarios del divorcio de mutuo acuerdo? <span class="faq-chevron">+</span></summary>
-        <div class="faq-body">Los honorarios de un <strong>divorcio de mutuo acuerdo</strong> en CABA parten desde <strong>{PRECIOS.mutuoCuotas.formateado} por mes</strong> en cuotas sin interés o <strong>{PRECIOS.mutuoContado.formateado}</strong> en un pago. Es la modalidad más económica porque permite que un mismo estudio represente a ambos cónyuges, reduciendo significativamente el costo total. El precio exacto se define en la primera consulta gratuita y queda fijado por escrito.</div>
+        <div class="faq-body">Los honorarios de un <strong>divorcio de mutuo acuerdo</strong> en CABA parten desde <strong>12 cuotas de {PRECIOS.mutuoCuotas.formateado}</strong> sin interés o <strong>{PRECIOS.mutuoContado.formateado}</strong> en un pago. Es la modalidad más económica porque permite que un mismo estudio represente a ambos cónyuges, reduciendo significativamente el costo total. El precio exacto se define en la primera consulta gratuita y queda fijado por escrito.</div>
       </details>
       <details class="faq-item">
         <summary>¿Puedo divorciarme si mi cónyuge no quiere o no lo encuentro? <span class="faq-chevron">+</span></summary>

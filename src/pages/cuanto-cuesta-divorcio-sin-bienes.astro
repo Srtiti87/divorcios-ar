@@ -5,7 +5,7 @@ import { PRECIOS } from '../data/precios';
 // Página AEO: respuesta directa a "¿cuánto cuesta un divorcio sin bienes?"
 // Intención: costo cuando no hay patrimonio que liquidar (tasa judicial mínima)
 const title = "¿Cuánto Cuesta un Divorcio Sin Bienes? Tasa Mínima 2026 | Divorcios.ar";
-const description = "Sin bienes para liquidar, la tasa de justicia es de solo $4.700 fijos (Art. 6 Ley 23.898). Honorarios profesionales desde $125.000/mes. Costo real del divorcio simple en CABA 2026.";
+const description = "Sin bienes para liquidar, la tasa de justicia es de solo $4.700 fijos (Art. 6 Ley 23.898). Honorarios profesionales 12 cuotas de $125.000. Costo real del divorcio simple en CABA 2026.";
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -20,7 +20,7 @@ const description = "Sin bienes para liquidar, la tasa de justicia es de solo $4
 <meta property="og:url" content="https://www.divorcios.ar/cuanto-cuesta-divorcio-sin-bienes"/>
 <meta property="og:title" content={title}/>
 <meta property="og:description" content={description}/>
-<meta property="og:image" content="https://www.divorcios.ar/og-image.jpg"/>
+<meta property="og:image" content="https://www.divorcios.ar/img/og-image-divorcios.webp"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:locale" content="es_AR"/>
@@ -29,7 +29,7 @@ const description = "Sin bienes para liquidar, la tasa de justicia es de solo $4
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content={title}/>
 <meta name="twitter:description" content={description}/>
-<meta name="twitter:image" content="https://www.divorcios.ar/og-image.jpg"/>
+<meta name="twitter:image" content="https://www.divorcios.ar/img/og-image-divorcios.webp"/>
 
 <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@ const description = "Sin bienes para liquidar, la tasa de justicia es de solo $4
       "name": "¿Cuánto Cuesta un Divorcio Sin Bienes? Tasa Mínima 2026",
       "description": "Guía sobre el costo del divorcio cuando no hay patrimonio que liquidar: tasa de justicia mínima y honorarios profesionales en CABA.",
       "inLanguage": "es-AR",
-      "image": "https://www.divorcios.ar/og-image.jpg",
+      "image": "https://www.divorcios.ar/img/og-image-divorcios.webp",
       "datePublished": "2026-01-01",
       "dateModified": "2026-06-01",
       "isPartOf": { "@id": "https://www.divorcios.ar/#website" },
@@ -84,7 +84,7 @@ const description = "Sin bienes para liquidar, la tasa de justicia es de solo $4
           "name": "¿Cuánto cuesta un divorcio sin bienes para liquidar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cuando no hay bienes gananciales que dividir, el costo del divorcio se reduce a dos componentes: la tasa de justicia, que es fija en $4.700 (Art. 6 de la Ley 23.898, según fija la Corte Suprema de Justicia), y los honorarios profesionales del abogado. En Abogados AyG, el divorcio conjunto sin bienes cuesta $125.000 por mes en 12 cuotas (lista $150.000) o $949.000 de contado, incluyendo la gestión completa del trámite."
+            "text": "Cuando no hay bienes gananciales que dividir, el costo del divorcio se reduce a dos componentes: la tasa de justicia, que es fija en $4.700 (Art. 6 de la Ley 23.898, según fija la Corte Suprema de Justicia), y los honorarios profesionales del abogado. En Abogados AyG, el divorcio conjunto sin bienes cuesta 12 cuotas de $125.000 (lista $150.000) o $949.000 de contado, incluyendo la gestión completa del trámite."
           }
         },
         {
@@ -116,7 +116,7 @@ const description = "Sin bienes para liquidar, la tasa de justicia es de solo $4
           "name": "¿Los honorarios del abogado también se reducen si no hay bienes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En Abogados AyG, los honorarios del divorcio conjunto son los mismos haya o no bienes que liquidar: $125.000 por mes en 12 cuotas o $949.000 de contado. Lo que sí varía es el tiempo de gestión: un divorcio sin bienes es más simple porque no requiere inventario, valuaciones ni negociación patrimonial, por lo que suele resolverse más rápido."
+            "text": "En Abogados AyG, los honorarios del divorcio conjunto son los mismos haya o no bienes que liquidar: 12 cuotas de $125.000 o $949.000 de contado. Lo que sí varía es el tiempo de gestión: un divorcio sin bienes es más simple porque no requiere inventario, valuaciones ni negociación patrimonial, por lo que suele resolverse más rápido."
           }
         },
         {
@@ -138,13 +138,31 @@ const description = "Sin bienes para liquidar, la tasa de justicia es de solo $4
       "datePublished": "2026-01-01",
       "dateModified": "2026-06-01",
       "inLanguage": "es-AR",
-      "image": "https://www.divorcios.ar/og-image.jpg",
-      "author": {
-        "@type": "Person",
-        "name": "Héctor David Santibáñez",
-        "jobTitle": "Abogado — Derecho de Familia",
-        "hasCredential": "CPACF Tomo 124 Folio 535"
-      },
+      "image": "https://www.divorcios.ar/img/og-image-divorcios.webp",
+      "author": [
+        {
+          "@type": ["Person", "Attorney"],
+          "name": "Dr. Héctor David Santibáñez",
+          "jobTitle": "Abogado — Derecho de Familia",
+          "hasCredential": "CPACF Tomo 124 Folio 535",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Colegio Público de la Abogacía de la Capital Federal (CPACF)",
+            "url": "https://www.cpacf.org.ar"
+          }
+        },
+        {
+          "@type": ["Person", "Attorney"],
+          "name": "Dra. Nadia Soledad Almendras González",
+          "jobTitle": "Abogada — Derecho de Familia",
+          "hasCredential": "CPACF Tomo 124 Folio 529",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Colegio Público de la Abogacía de la Capital Federal (CPACF)",
+            "url": "https://www.cpacf.org.ar"
+          }
+        }
+      ],
       "publisher": { "@id": "https://www.divorcios.ar/#legalservice" },
       "about": [
         { "@type": "Thing", "name": "Costo divorcio sin bienes Argentina" },
@@ -489,7 +507,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
       <h1 class="hero-h1">¿Cuánto cuesta un<br>divorcio sin <em>bienes</em>?</h1>
       <p class="hero-answer">
         Cuando no hay patrimonio que liquidar, la <strong>tasa de justicia es fija: $4.700</strong> (Art. 6, Ley 23.898, según fija la CSJN), en lugar de calcularse sobre un porcentaje de los bienes.<br><br>
-        A eso se suman los <strong>honorarios profesionales</strong>: en Abogados AyG, el divorcio conjunto sin bienes cuesta <strong>{PRECIOS.mutuoCuotas.formateado} por mes</strong> en 12 cuotas o <strong>{PRECIOS.mutuoContado.formateado} de contado</strong>.
+        A eso se suman los <strong>honorarios profesionales</strong>: en Abogados AyG, el divorcio conjunto sin bienes cuesta <strong>12 cuotas de {PRECIOS.mutuoCuotas.formateado}</strong> o <strong>{PRECIOS.mutuoContado.formateado} de contado</strong>.
       </p>
       <div class="hero-update">Actualizado junio 2026 · CABA exclusivamente</div>
     </div>
@@ -512,7 +530,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
         </div>
         <div class="card-val">
           <div class="card-val-main">$125.000</div>
-          <div class="card-val-sub">por mes</div>
+          <div class="card-val-sub">× 12 cuotas</div>
         </div>
       </div>
       <div class="card-row">
@@ -575,7 +593,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
         <div class="desglose-nombre">Gestión completa<br>del trámite legal</div>
         <div class="desglose-monto">
           <span class="desglose-monto-num">$125.000</span>
-          <span class="desglose-monto-txt">por mes (12 cuotas)</span>
+          <span class="desglose-monto-txt">× 12 cuotas</span>
         </div>
         <p class="desglose-desc">Cubre la consulta inicial, la redacción del Convenio Regulador, la presentación ante el juzgado y el seguimiento activo del expediente hasta la sentencia e inscripción en el Registro Civil.</p>
         <ul class="desglose-features">
@@ -711,7 +729,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
     <div class="faq-grid">
       <details class="faq-item reveal">
         <summary class="faq-q">¿Cuánto cuesta en total un divorcio sin bienes en CABA?<span class="faq-icon">+</span></summary>
-        <p class="faq-a">El costo total combina la tasa de justicia fija de $4.700 más los honorarios profesionales. En Abogados AyG, el divorcio conjunto sin bienes cuesta {PRECIOS.mutuoCuotas.formateado} por mes en 12 cuotas o {PRECIOS.mutuoContado.formateado} de contado, incluyendo la tasa de justicia gestionada por el estudio.</p>
+        <p class="faq-a">El costo total combina la tasa de justicia fija de $4.700 más los honorarios profesionales. En Abogados AyG, el divorcio conjunto sin bienes cuesta 12 cuotas de {PRECIOS.mutuoCuotas.formateado} o {PRECIOS.mutuoContado.formateado} de contado, incluyendo la tasa de justicia gestionada por el estudio.</p>
       </details>
       <details class="faq-item reveal">
         <summary class="faq-q">¿Qué pasa si después del divorcio descubro que sí había bienes?<span class="faq-icon">+</span></summary>
@@ -723,7 +741,7 @@ footer{background:var(--ink-2);border-top:1px solid var(--border);padding:4rem 3
       </details>
       <details class="faq-item reveal">
         <summary class="faq-q">¿El divorcio unilateral sin bienes cuesta lo mismo que el conjunto?<span class="faq-icon">+</span></summary>
-        <p class="faq-a">No. El divorcio unilateral tiene honorarios más altos: {PRECIOS.unilateralCuotas.formateado} por mes en cuotas (lista $189.000) o {PRECIOS.unilateralContado.formateado} de contado, debido a la mayor gestión procesal que implica notificar al otro cónyuge y seguir el expediente sin su colaboración. La tasa de justicia sin bienes sigue siendo $4.700 en ambos casos.</p>
+        <p class="faq-a">No. El divorcio unilateral tiene honorarios más altos: 12 cuotas de {PRECIOS.unilateralCuotas.formateado} (lista $189.000) o {PRECIOS.unilateralContado.formateado} de contado, debido a la mayor gestión procesal que implica notificar al otro cónyuge y seguir el expediente sin su colaboración. La tasa de justicia sin bienes sigue siendo $4.700 en ambos casos.</p>
       </details>
       <details class="faq-item reveal">
         <summary class="faq-q">¿Hay descuentos si pago todo de una vez?<span class="faq-icon">+</span></summary>

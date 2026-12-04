@@ -12,12 +12,12 @@ const WA_CONTADO = `${WA_BASE}?text=Hola%2C%20quisiera%20saber%20el%20precio%20d
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>¿Cuánto Cuesta un Divorcio en CABA 2026? Desde $125.000/mes | Abogados AyG</title>
-<meta name="description" content="Costo real de un divorcio en CABA 2026. Conjunto desde $125.000/mes o $949.000 contado · Unilateral desde $149.900/mes o $1.249.000 contado. Precio fijo por escrito. Primera consulta gratuita."/>
+<title>¿Cuánto Cuesta un Divorcio en CABA 2026? 12 cuotas de $125.000 | Abogados AyG</title>
+<meta name="description" content="Costo real de un divorcio en CABA 2026. Conjunto 12 cuotas de $125.000 o $949.000 contado · Unilateral 12 cuotas de $149.900 o $1.249.000 contado. Precio fijo por escrito. Primera consulta gratuita."/>
 <link rel="canonical" href="https://www.divorcios.ar/landing/costo-divorcio"/>
 <meta name="robots" content="index, follow"/>
-<meta property="og:title" content="¿Cuánto Cuesta un Divorcio en CABA 2026? Desde $125.000/mes"/>
-<meta property="og:description" content="Costo real del divorcio en CABA: conjunto desde $125.000/mes ($949.000 contado), unilateral desde $149.900/mes ($1.249.000 contado). Precio fijo por escrito."/>
+<meta property="og:title" content="¿Cuánto Cuesta un Divorcio en CABA 2026? 12 cuotas de $125.000"/>
+<meta property="og:description" content="Costo real del divorcio en CABA: conjunto 12 cuotas de $125.000 ($949.000 contado), unilateral 12 cuotas de $149.900 ($1.249.000 contado). Precio fijo por escrito."/>
 <meta property="og:type" content="website"/>
 <meta property="og:image" content="https://www.divorcios.ar/img/og-image-divorcios.webp"/>
 <meta property="og:locale" content="es_AR"/>
@@ -45,7 +45,7 @@ const WA_CONTADO = `${WA_BASE}?text=Hola%2C%20quisiera%20saber%20el%20precio%20d
         "name": "Divorcio Conjunto — Plan 12 Cuotas",
         "price": "125000",
         "priceCurrency": "ARS",
-        "description": "12 cuotas sin interés con tarjeta de $125.000/mes en pesos. Total en cuotas: $1.500.000.",
+        "description": "12 cuotas sin interés con tarjeta de $125.000 en pesos. Total en cuotas: $1.500.000.",
         "priceSpecification": { "@type": "UnitPriceSpecification", "price": "125000", "priceCurrency": "ARS", "billingDuration": 12, "unitText": "cuota mensual" }
       },
       {
@@ -60,7 +60,7 @@ const WA_CONTADO = `${WA_BASE}?text=Hola%2C%20quisiera%20saber%20el%20precio%20d
         "name": "Divorcio Unilateral — Plan 12 Cuotas",
         "price": "149900",
         "priceCurrency": "ARS",
-        "description": "12 cuotas sin interés con tarjeta de $149.900/mes en pesos. Total en cuotas: $1.788.000.",
+        "description": "12 cuotas sin interés con tarjeta de $149.900 en pesos. Total en cuotas: $1.788.000.",
         "priceSpecification": { "@type": "UnitPriceSpecification", "price": "149900", "priceCurrency": "ARS", "billingDuration": 12, "unitText": "cuota mensual" }
       },
       {
@@ -108,6 +108,7 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;bac
 .topbar{background:var(--gold);color:var(--ink);text-align:center;padding:.55rem 1.5rem;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:200}
 /* NAV */
 nav{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(20,21,31,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:padding .3s var(--ease)}
+nav.nav-scrolled{padding-top:.7rem;padding-bottom:.7rem}
 .nav-logo{font-family:var(--ff-serif);font-size:1.7rem;font-weight:300;color:var(--cream);letter-spacing:-.03em}
 .nav-logo span{color:var(--gold);font-weight:600}
 .nav-right{display:flex;align-items:center;gap:1rem}
@@ -190,7 +191,7 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .form-success{display:none;text-align:center;padding:2rem 0}
 .form-success.show{display:block}
 .success-icon{width:3.5rem;height:3.5rem;border-radius:50%;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);color:var(--green);font-size:1.4rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
-.form-success h4{font-family:var(--ff-serif);font-size:1.3rem;color:var(--gold);margin-bottom:.4rem}
+.form-success .success-title{font-family:var(--ff-serif);font-size:1.3rem;color:var(--gold);margin-bottom:.4rem}
 .form-success p{font-size:.82rem;color:rgba(245,244,240,0.90);margin-bottom:1rem}
 
 /* PROOF */
@@ -362,7 +363,7 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
 .incluye-item{background:var(--ink-2);padding:1.85rem;display:flex;align-items:flex-start;gap:1rem;transition:background .25s}
 .incluye-item:hover{background:rgba(22,24,36,1)}
 .inc-icon{width:2.5rem;height:2.5rem;background:var(--gold-faint);border:1px solid var(--gold-border);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
-.incluye-item h4{font-family:var(--ff-serif);font-size:1.1rem;color:var(--cream);font-weight:600;margin-bottom:.3rem}
+.incluye-item h3{font-family:var(--ff-serif);font-size:1.1rem;color:var(--cream);font-weight:600;margin-bottom:.3rem}
 .incluye-item p{font-size:.84rem;color:rgba(245,244,240,0.84);line-height:1.6}
 
 /* TESTIMONIOS */
@@ -562,14 +563,14 @@ footer a{color:rgba(245,244,240,0.90);text-decoration:underline}
           <p class="pc-best-note">★ Mejor precio garantizado por escrito</p>
         </div>
         <div class="pc-price-wrap is-hidden" data-view="cuotas">
-          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">125.000</span><span class="pc-period">/mes</span></div>
+          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">125.000</span><span class="pc-period">× 12 cuotas</span></div>
           <span class="pc-consultar-sub" style="text-transform:none;color:rgba(245,244,240,0.84)">12 cuotas s/interés c/tarjeta · Final {PRECIOS.mutuoCuotas.total12Cuotas}</span>
         </div>
         <ul class="pc-features">
           <li>Un estudio para ambos cónyuges</li>
           <li>Convenio regulador incluido</li>
           <li>Inscripción de sentencia incluida</li>
-          <li>Resolución: 15 días a 6 meses</li>
+          <li>Resolución estimada: 15 a 60 días</li>
           <li>100% digital — sin ir al juzgado</li>
         </ul>
         <a
@@ -601,7 +602,7 @@ footer a{color:rgba(245,244,240,0.90);text-decoration:underline}
           <p class="pc-best-note">★ Mejor precio garantizado por escrito</p>
         </div>
         <div class="pc-price-wrap is-hidden" data-view="cuotas">
-          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">149.900</span><span class="pc-period">/mes</span></div>
+          <div class="pc-price-row"><span class="pc-cur">$</span><span class="pc-num">149.900</span><span class="pc-period">× 12 cuotas</span></div>
           <span class="pc-consultar-sub" style="text-transform:none;color:rgba(245,244,240,0.84)">12 cuotas s/interés c/tarjeta · Final {PRECIOS.unilateralCuotas.total12Cuotas}</span>
         </div>
         <ul class="pc-features">
@@ -712,10 +713,10 @@ footer a{color:rgba(245,244,240,0.90);text-decoration:underline}
   <div class="incluye-inner">
     <div class="reveal"><div class="section-kicker">Sin sorpresas</div><h2 class="section-title">¿Qué incluye<br/><em>el precio?</em></h2></div>
     <div class="incluye-grid">
-      <div class="incluye-item reveal"><div class="inc-icon">📄</div><div><h4>Convenio de honorarios escrito</h4><p>El precio se fija antes de iniciar y no puede cambiar aunque el proceso demore más de lo previsto.</p></div></div>
-      <div class="incluye-item reveal"><div class="inc-icon">⚖️</div><div><h4>Representación legal completa</h4><p>Gestión integral del expediente ante el juzgado de familia de CABA. Sin que usted tenga que hacer nada.</p></div></div>
-      <div class="incluye-item reveal"><div class="inc-icon">📋</div><div><h4>Convenio regulador</h4><p>Redacción del acuerdo incluida para casos sin complejidad patrimonial. Si hay bienes, consultar.</p></div></div>
-      <div class="incluye-item reveal"><div class="inc-icon">💬</div><div><h4>Seguimiento por WhatsApp</h4><p>Acceso directo al abogado de su caso. Le avisamos cada novedad del expediente sin que tenga que preguntar.</p></div></div>
+      <div class="incluye-item reveal"><div class="inc-icon">📄</div><div><h3>Convenio de honorarios escrito</h3><p>El precio se fija antes de iniciar y no puede cambiar aunque el proceso demore más de lo previsto.</p></div></div>
+      <div class="incluye-item reveal"><div class="inc-icon">⚖️</div><div><h3>Representación legal completa</h3><p>Gestión integral del expediente ante el juzgado de familia de CABA. Sin que usted tenga que hacer nada.</p></div></div>
+      <div class="incluye-item reveal"><div class="inc-icon">📋</div><div><h3>Convenio regulador</h3><p>Redacción del acuerdo incluida para casos sin complejidad patrimonial. Si hay bienes, consultar.</p></div></div>
+      <div class="incluye-item reveal"><div class="inc-icon">💬</div><div><h3>Seguimiento por WhatsApp</h3><p>Acceso directo al abogado de su caso. Le avisamos cada novedad del expediente sin que tenga que preguntar.</p></div></div>
     </div>
   </div>
 </section>
@@ -733,7 +734,7 @@ footer a{color:rgba(245,244,240,0.90);text-decoration:underline}
   <div class="faq-inner">
     <div class="reveal"><div class="section-kicker">Preguntas frecuentes</div><h2 class="section-title">Todo sobre el<br/><em>costo del divorcio</em></h2></div>
     <div class="faq-list">
-      <details class="faq-item reveal"><summary class="faq-q">¿Cuánto cuesta un divorcio en CABA en 2026?<span class="faq-icon">+</span></summary><p class="faq-a">El divorcio conjunto parte desde <strong>{PRECIOS.mutuoCuotas.formateado} por mes</strong> en cuotas o <strong>{PRECIOS.mutuoContado.formateado}</strong> en un pago. El unilateral desde <strong>{PRECIOS.unilateralCuotas.formateado} por mes</strong> en cuotas o <strong>{PRECIOS.unilateralContado.formateado}</strong> en un pago. El presupuesto exacto para su caso se da en la primera consulta gratuita y queda fijado por escrito.</p></details>
+      <details class="faq-item reveal"><summary class="faq-q">¿Cuánto cuesta un divorcio en CABA en 2026?<span class="faq-icon">+</span></summary><p class="faq-a">El divorcio conjunto parte desde <strong>12 cuotas de {PRECIOS.mutuoCuotas.formateado}</strong> o <strong>{PRECIOS.mutuoContado.formateado}</strong> en un pago. El unilateral desde <strong>12 cuotas de {PRECIOS.unilateralCuotas.formateado}</strong> o <strong>{PRECIOS.unilateralContado.formateado}</strong> en un pago. El presupuesto exacto para su caso se da en la primera consulta gratuita y queda fijado por escrito.</p></details>
       <details class="faq-item reveal"><summary class="faq-q">¿Hay costos adicionales además de los honorarios?<span class="faq-icon">+</span></summary><p class="faq-a">El único costo adicional es la tasa de justicia. En divorcios sin bienes a distribuir es un monto fijo de <strong>$4.700</strong> (Art. 6, Ley 23898 · CSJN). Si hay bienes, la tasa se calcula sobre el valor declarado. Siempre informamos el monto exacto antes de iniciar.</p></details>
       <details class="faq-item reveal"><summary class="faq-q">¿El precio puede subir una vez iniciado el trámite?<span class="faq-icon">+</span></summary><p class="faq-a">No. Firmamos un convenio de honorarios <strong>antes de comenzar</strong> y ese precio es definitivo. No importa si el proceso demora más de lo previsto: el número acordado no cambia.</p></details>
       <details class="faq-item reveal"><summary class="faq-q">¿Cuánto es el precio de contado?<span class="faq-icon">+</span></summary><p class="faq-a">El precio en efectivo o un pago es de <strong>{PRECIOS.mutuoContado.formateado}</strong> para divorcio de mutuo acuerdo y <strong>{PRECIOS.unilateralContado.formateado}</strong> para divorcio unilateral, menor al total del plan en cuotas.</p></details>
@@ -810,7 +811,7 @@ footer a{color:rgba(245,244,240,0.90);text-decoration:underline}
         </form>
         <div class="form-success" id="heroSuccess">
           <div class="success-icon">✓</div>
-          <h4>¡Abriendo WhatsApp!</h4>
+          <p class="success-title">¡Abriendo WhatsApp!</p>
           <p>Si no se abrió automáticamente, tocá el botón:</p>
           <a href="https://wa.me/5491159360995?text=Hola%2C%20vi%20su%20anuncio%20y%20quisiera%20saber%20cu%C3%A1nto%20cuesta%20el%20divorcio%20en%20mi%20caso." target="_blank" rel="noopener noreferrer" class="btn-form" style="display:flex;align-items:center;justify-content:center;margin-top:.5rem">Ir a WhatsApp →</a>
         </div>
@@ -862,7 +863,7 @@ document.getElementById("heroForm")?.addEventListener("submit", (e) => {
   if (typeof gtag === "function") gtag("event", "conversion", { send_to: "AW-17919248557/dFBWCKS2nvEbEK2RyOBC" });
   document.getElementById("heroForm").style.display = "none";
   document.getElementById("heroSuccess").classList.add("show");
-  setTimeout(() => { window.open("https://wa.me/5491159360995?text=" + encodeURIComponent(msg), "_blank"); }, 350);
+  window.open("https://wa.me/5491159360995?text=" + encodeURIComponent(msg), "_blank");
 });
 
 const reveals = document.querySelectorAll(".reveal");
@@ -873,7 +874,7 @@ reveals.forEach(r => obs.observe(r));
 
 const nav = document.getElementById("nav");
 window.addEventListener("scroll", () => {
-  nav.style.padding = window.scrollY > 60 ? ".7rem 1.5rem" : "1rem 3rem";
+  nav.classList.toggle("nav-scrolled", window.scrollY > 60);
 }, { passive: true });
 document.querySelectorAll('[data-card-pricing]').forEach(function(card) {
   var btns = card.querySelectorAll('[data-plan-btn]');

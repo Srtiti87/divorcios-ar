@@ -8,7 +8,7 @@ category: "Trámites"
 
 El **Divorcio Express**, técnicamente conocido como divorcio incausado, es el procedimiento legal que permite disolver el vínculo matrimonial sin necesidad de invocar una causa (como infidelidad o abandono) y sin que exista un tiempo mínimo de espera tras la celebración del matrimonio.
 
-En esta guía, analizamos los requisitos actuales para las jurisdicciones de **CABA** y **Provincia de Buenos Aires**, optimizando los pasos para una resolución ágil.
+En esta guía, analizamos los requisitos actuales para la jurisdicción de la **Ciudad Autónoma de Buenos Aires (CABA)**, optimizando los pasos para una resolución ágil.
 
 ## 1. Documentación Obligatoria (Checklist)
 

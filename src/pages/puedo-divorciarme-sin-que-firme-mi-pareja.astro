@@ -131,7 +131,7 @@ const description = "Sí. En Argentina podés divorciarte sin el consentimiento 
           "name": "¿Cuánto cuesta un divorcio unilateral en CABA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En Abogados AyG, el divorcio unilateral cuesta desde $149.900 por mes en cuotas (precio de lista $189.000/mes) o $1.249.000 en efectivo / un pago. La tasa de justicia del Poder Judicial para divorcios sin bienes es de $4.700 fijos (Art. 6, Ley 23898, CSJN). Es el único costo adicional a los honorarios."
+            "text": "En Abogados AyG, el divorcio unilateral cuesta 12 cuotas de $149.900 (precio de lista $189.000/cuota) o $1.249.000 en efectivo / un pago. La tasa de justicia del Poder Judicial para divorcios sin bienes es de $4.700 fijos (Art. 6, Ley 23898, CSJN). Es el único costo adicional a los honorarios."
           }
         }
       ]
@@ -146,12 +146,30 @@ const description = "Sí. En Argentina podés divorciarte sin el consentimiento 
       "dateModified": "2026-06-01",
       "inLanguage": "es-AR",
       "image": "https://www.divorcios.ar/img/og-image-divorcios.webp",
-      "author": {
-        "@type": "Person",
-        "name": "Héctor David Santibáñez",
-        "jobTitle": "Abogado — Derecho de Familia",
-        "hasCredential": "CPACF Tomo 124 Folio 535"
-      },
+      "author": [
+        {
+          "@type": ["Person", "Attorney"],
+          "name": "Dr. Héctor David Santibáñez",
+          "jobTitle": "Abogado — Derecho de Familia",
+          "hasCredential": "CPACF Tomo 124 Folio 535",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Colegio Público de la Abogacía de la Capital Federal (CPACF)",
+            "url": "https://www.cpacf.org.ar"
+          }
+        },
+        {
+          "@type": ["Person", "Attorney"],
+          "name": "Dra. Nadia Soledad Almendras González",
+          "jobTitle": "Abogada — Derecho de Familia",
+          "hasCredential": "CPACF Tomo 124 Folio 529",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "Colegio Público de la Abogacía de la Capital Federal (CPACF)",
+            "url": "https://www.cpacf.org.ar"
+          }
+        }
+      ],
       "publisher": { "@id": "https://www.divorcios.ar/#legalservice" },
       "about": [
         { "@type": "Thing", "name": "Divorcio unilateral Argentina" },
@@ -654,9 +672,9 @@ footer{background:var(--ink);border-top:1px solid var(--border);padding:4rem 3re
       <div class="pc-amount">
         <span class="pc-cur">$</span>
         <span class="pc-num">149.900</span>
-        <span class="pc-period">/mes</span>
+        <span class="pc-period">× 12 cuotas</span>
       </div>
-      <span class="pc-lista">Precio de lista: $189.000/mes</span>
+      <span class="pc-lista">Precio de lista: $189.000/cuota</span>
       <p class="pc-disclaimer">
         Cuotas fijas mensuales en pesos. Sin ajuste durante el trámite.<br>
         <strong>Pago en efectivo / un pago: {PRECIOS.unilateralContado.formateado}</strong>.<br>
@@ -699,7 +717,7 @@ footer{background:var(--ink);border-top:1px solid var(--border);padding:4rem 3re
       </details>
       <details class="faq-item reveal">
         <summary class="faq-q">¿Cuánto cuesta el divorcio unilateral en CABA?<span class="faq-icon">+</span></summary>
-        <p class="faq-a">Con Abogados AyG, el divorcio unilateral cuesta desde {PRECIOS.unilateralCuotas.formateado} por mes en cuotas (precio de lista $189.000/mes) o {PRECIOS.unilateralContado.formateado} en efectivo / un pago. La tasa de justicia del Poder Judicial para divorcios sin bienes es de $4.700 fijos (Art. 6 Ley 23898). Es el único costo adicional.</p>
+        <p class="faq-a">Con Abogados AyG, el divorcio unilateral cuesta 12 cuotas de {PRECIOS.unilateralCuotas.formateado} (precio de lista $189.000/cuota) o {PRECIOS.unilateralContado.formateado} en efectivo / un pago. La tasa de justicia del Poder Judicial para divorcios sin bienes es de $4.700 fijos (Art. 6 Ley 23898). Es el único costo adicional.</p>
       </details>
     </div>
   </div>
